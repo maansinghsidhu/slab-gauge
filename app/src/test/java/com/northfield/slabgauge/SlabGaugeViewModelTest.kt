@@ -1,6 +1,7 @@
 package com.northfield.slabgauge
 
 import android.app.Application
+import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.slabgauge.domain.model.CaliperBounds
 import com.northfield.slabgauge.domain.model.GradingCompany
@@ -13,6 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows
 
 @RunWith(RobolectricTestRunner::class)
 class SlabGaugeViewModelTest {
@@ -22,6 +24,7 @@ class SlabGaugeViewModelTest {
         val vm = SlabGaugeViewModel(app)
         vm.applyPreset(CaliperBounds.CENTERED_PRESET)
         vm.openSaveSheet(true)
+        awaitCondition { vm.uiState.value.showSaveSheet }
         assertTrue(vm.uiState.value.showSaveSheet)
 
         vm.saveCardToBinder(
@@ -33,20 +36,21 @@ class SlabGaugeViewModelTest {
             queuedForSubmission = true,
         )
 
-        var attempts = 0
-        while (vm.uiState.value.cards.isEmpty() && attempts < 40) {
-            delay(50)
-            attempts++
-        }
+        awaitCondition { vm.uiState.value.cards.any { it.cardName == "Pikachu Illustrator Test" } }
         assertFalse(vm.uiState.value.showSaveSheet)
         assertTrue(vm.uiState.value.cards.any { it.cardName == "Pikachu Illustrator Test" })
 
         vm.saveRoiScenario()
-        attempts = 0
-        while (vm.uiState.value.roiLogs.isEmpty() && attempts < 40) {
+        awaitCondition { vm.uiState.value.roiLogs.isNotEmpty() }
+        assertEquals(1, vm.uiState.value.roiLogs.size)
+    }
+
+    private suspend fun awaitCondition(condition: () -> Boolean) {
+        var attempts = 0
+        while (!condition() && attempts < 100) {
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
             delay(50)
             attempts++
         }
-        assertEquals(1, vm.uiState.value.roiLogs.size)
     }
 }

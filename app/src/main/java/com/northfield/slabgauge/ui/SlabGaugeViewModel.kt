@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -137,9 +138,9 @@ class SlabGaugeViewModel @JvmOverloads constructor(
 
     val uiState: StateFlow<SlabGaugeUiState> = combine(
         workspaceFlow,
-        dao.observeCards(),
-        dao.observeRoiLogs(),
-        preferences.stateFlow,
+        dao.observeCards().onStart { emit(emptyList()) },
+        dao.observeRoiLogs().onStart { emit(emptyList()) },
+        preferences.stateFlow.onStart { emit(AppPreferencesState()) },
         billing.entitlementState,
         cloudSync.accountState,
     ) { arr ->
@@ -331,6 +332,7 @@ class SlabGaugeViewModel @JvmOverloads constructor(
         val aiSummary = current.aiTriage.result?.let {
             "${it.detectedEdition} | ${it.defectPreScreen}"
         }.orEmpty()
+        workspaceFlow.update { it.copy(showSaveSheet = false) }
         viewModelScope.launch(Dispatchers.IO) {
             val entity = CardEntryEntity(
                 cardName = cardName.trim(),
@@ -353,7 +355,6 @@ class SlabGaugeViewModel @JvmOverloads constructor(
                 updatedAtEpochMs = System.currentTimeMillis(),
             )
             dao.upsertCard(entity)
-            workspaceFlow.update { it.copy(showSaveSheet = false) }
             eventsMutable.tryEmit(UiOneShotEvent.ShowMessage("Saved $cardName"))
             launch(Dispatchers.IO) {
                 SlabGaugeWidgetUpdater.refreshAll(app)

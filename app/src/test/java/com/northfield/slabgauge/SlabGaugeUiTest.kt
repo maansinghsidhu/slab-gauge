@@ -2,6 +2,7 @@ package com.northfield.slabgauge
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -52,6 +53,7 @@ class SlabGaugeUiTest {
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("input_save_card_name").performTextReplacement("Charizard Base Holo")
+        composeRule.onNodeWithTag("input_save_card_name").assertTextContains("Charizard Base Holo")
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_save_confirm").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
