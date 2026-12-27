@@ -63,7 +63,8 @@ object SubmissionPdfGenerator {
             canvas.drawLine(36f, 76f, PAGE_WIDTH - 36f, 76f, linePaint)
 
             var y = 102f
-            canvas.drawText("CARD / SET                       GRADER   L:R        T:B        EST   DECLARED", 36f, y, monoPaint)
+            val headerCols = "CARD / SET                       GRADER   L:R        T:B        EST   DECLARED"
+            canvas.drawText(headerCols, 36f, y, monoPaint)
             y += 12f
             canvas.drawLine(36f, y, PAGE_WIDTH - 36f, y, linePaint)
             y += 18f
@@ -80,7 +81,9 @@ object SubmissionPdfGenerator {
                     val valUsd = "$${"%.0f".format(card.declaredValueUsd)}"
                     canvas.drawText("$title $grader $lr $tb $est $valUsd", 36f, y, monoPaint)
                     y += 14f
-                    val subLine = "  ${card.setAndParallel.ifBlank { card.binderName }.take(56)} | ${if (card.queuedForSubmission) "QUEUED" else "BINDER"}"
+                    val tag = if (card.queuedForSubmission) "QUEUED" else "BINDER"
+                    val label = card.setAndParallel.ifBlank { card.binderName }.take(56)
+                    val subLine = "  $label | $tag"
                     canvas.drawText(subLine, 36f, y, monoPaint)
                     y += 22f
                 }

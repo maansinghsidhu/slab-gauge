@@ -6,7 +6,6 @@ import com.northfield.slabgauge.domain.model.GradingCompany
 import com.northfield.slabgauge.domain.model.ProjectedGradeResult
 import com.northfield.slabgauge.domain.model.RubricFlagType
 import kotlin.math.min
-import kotlin.math.roundToInt
 
 object DefectRubricEngine {
     fun evaluate(

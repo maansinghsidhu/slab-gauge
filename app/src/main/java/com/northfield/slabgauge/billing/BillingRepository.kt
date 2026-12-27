@@ -18,11 +18,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -170,7 +169,10 @@ class BillingRepository(
             }
             else -> {
                 internalBillingState.update {
-                    it.copy(statusMessage = result.debugMessage.ifBlank { "Purchase update code ${result.responseCode}" })
+                    val msg = result.debugMessage.ifBlank {
+                        "Purchase update code ${result.responseCode}"
+                    }
+                    it.copy(statusMessage = msg)
                 }
             }
         }

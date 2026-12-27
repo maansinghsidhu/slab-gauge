@@ -61,8 +61,9 @@ class CardParallelAiAnalyzer(context: Context) {
         val m = gradeResult.centeringMetrics
         return """
             You are a senior TCG & sports card pre-grading specialist.
-            Measured caliper centering: Left ${m.leftPct}% / Right ${m.rightPct}%, Top ${m.topPct}% / Bottom ${m.bottomPct}%.
-            Rubric subgrades: Corners ${gradeResult.cornersSubgrade}, Surface ${gradeResult.surfaceSubgrade}, Edges ${gradeResult.edgesSubgrade}.
+            Measured caliper L/R: ${m.leftPct}% / ${m.rightPct}%, T/B: ${m.topPct}% / ${m.bottomPct}%.
+            Rubric subgrades: Corners ${gradeResult.cornersSubgrade}, Surface ${gradeResult.surfaceSubgrade}.
+            Edges subgrade: ${gradeResult.edgesSubgrade}.
             Collector notes: ${userNotes.ifBlank { "No notes provided." }}
             Respond in exactly 3 concise labeled lines:
             EDITION: <set/parallel/foil identification or what photo detail is needed>

@@ -218,8 +218,10 @@ fun BinderScreen(
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
+                        val binderCount = state.cards.map { it.binderName }.distinct().size
                         Text(
-                            text = "Gem-10 Hit Rate: $hitRatePct% ($gemCount/${state.cards.size}) · Binders: ${state.cards.map { it.binderName }.distinct().size}",
+                            text = "Gem-10 Hit Rate: $hitRatePct% ($gemCount/${state.cards.size}) · " +
+                                "Binders: $binderCount",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
@@ -311,8 +313,11 @@ fun BinderScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            val lrStr = "${"%.1f".format(card.leftPct)}:${"%.1f".format(card.rightPct)}"
+                            val tbStr = "${"%.1f".format(card.topPct)}:${"%.1f".format(card.bottomPct)}"
+                            val valStr = "$${"%.0f".format(card.declaredValueUsd)}"
                             Text(
-                                text = "L/R ${"%.1f".format(card.leftPct)}:${"%.1f".format(card.rightPct)} · T/B ${"%.1f".format(card.topPct)}:${"%.1f".format(card.bottomPct)} · $${"%.0f".format(card.declaredValueUsd)}",
+                                text = "L/R $lrStr · T/B $tbStr · $valStr",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.weight(1f),

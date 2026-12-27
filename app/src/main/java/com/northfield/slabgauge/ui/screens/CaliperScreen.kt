@@ -231,8 +231,12 @@ fun CaliperScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val leftDesc = stringResource(R.string.nudge_left)
+                        val rightDesc = stringResource(R.string.nudge_right)
+                        val upDesc = stringResource(R.string.nudge_up)
+                        val downDesc = stringResource(R.string.nudge_down)
                         NudgeIconButton(
-                            icon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.nudge_left)) },
+                            icon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = leftDesc) },
                             tag = "btn_nudge_left",
                             onClick = {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -240,7 +244,7 @@ fun CaliperScreen(
                             },
                         )
                         NudgeIconButton(
-                            icon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.nudge_right)) },
+                            icon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = rightDesc) },
                             tag = "btn_nudge_right",
                             onClick = {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -248,7 +252,7 @@ fun CaliperScreen(
                             },
                         )
                         NudgeIconButton(
-                            icon = { Icon(Icons.Default.KeyboardArrowUp, contentDescription = stringResource(R.string.nudge_up)) },
+                            icon = { Icon(Icons.Default.KeyboardArrowUp, contentDescription = upDesc) },
                             tag = "btn_nudge_up",
                             onClick = {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -256,7 +260,7 @@ fun CaliperScreen(
                             },
                         )
                         NudgeIconButton(
-                            icon = { Icon(Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.nudge_down)) },
+                            icon = { Icon(Icons.Default.KeyboardArrowDown, contentDescription = downDesc) },
                             tag = "btn_nudge_down",
                             onClick = {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -338,8 +342,9 @@ fun CaliperScreen(
                         },
                         shape = RoundedCornerShape(6.dp),
                     ) {
+                        val gradeLabel = stringResource(R.string.projected_grade_label)
                         Text(
-                            text = "${stringResource(R.string.projected_grade_label)}: ${"%.1f".format(state.gradeResult.projectedOverallGrade)}",
+                            text = "$gradeLabel: ${"%.1f".format(state.gradeResult.projectedOverallGrade)}",
                             style = MaterialTheme.typography.labelLarge,
                             color = if (state.gradeResult.projectedOverallGrade >= 9.5) {
                                 MaterialTheme.colorScheme.onTertiaryContainer

@@ -135,9 +135,12 @@ fun RoiLabScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+                    val profitPrefix = if (roi.expectedNetProfit >= 0) "+" else ""
+                    val profitVal = "$profitPrefix$${"%.2f".format(roi.expectedNetProfit)}"
+                    val roiVal = "(${"%.1f".format(roi.roiPct)}%)"
                     RoiMetricTile(
                         label = stringResource(R.string.roi_net_profit),
-                        value = "${if (roi.expectedNetProfit >= 0) "+" else ""}$${"%.2f".format(roi.expectedNetProfit)} (${"%.1f".format(roi.roiPct)}%)",
+                        value = "$profitVal $roiVal",
                         tag = "roi_net_profit",
                         modifier = Modifier.weight(1f),
                     )
@@ -299,8 +302,11 @@ fun RoiLabScreen(
                                 text = "${log.verdict} · ${log.hitProbabilityPct}% Hit",
                                 style = MaterialTheme.typography.titleSmall,
                             )
+                            val profitStr = "$${"%.2f".format(log.expectedNetProfit)}"
+                            val pctStr = "${"%.1f".format(log.roiPct)}%"
+                            val targetStr = "$${"%.0f".format(log.targetSlabValue)}"
                             Text(
-                                text = "Profit $${"%.2f".format(log.expectedNetProfit)} (${"%.1f".format(log.roiPct)}%) · Target $${"%.0f".format(log.targetSlabValue)}",
+                                text = "Profit $profitStr ($pctStr) · Target $targetStr",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

@@ -14,12 +14,13 @@ if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
 
-val keystoreProperties = Properties().apply {
-    val propsFile = rootProject.file("keystore.properties")
-    if (propsFile.exists()) {
-        propsFile.inputStream().use { load(it) }
+val keystoreProperties =
+    Properties().apply {
+        val propsFile = rootProject.file("keystore.properties")
+        if (propsFile.exists()) {
+            propsFile.inputStream().use { load(it) }
+        }
     }
-}
 
 android {
     namespace = "com.northfield.slabgauge"
@@ -48,19 +49,23 @@ android {
         create("release") {
             val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
             val propStoreFile = keystoreProperties.getProperty("storeFile")
-            val resolvedKeystore = when {
-                !envKeystorePath.isNullOrBlank() -> file(envKeystorePath)
-                !propStoreFile.isNullOrBlank() -> rootProject.file(propStoreFile)
-                else -> null
-            }
+            val resolvedKeystore =
+                when {
+                    !envKeystorePath.isNullOrBlank() -> file(envKeystorePath)
+                    !propStoreFile.isNullOrBlank() -> rootProject.file(propStoreFile)
+                    else -> null
+                }
             if (resolvedKeystore != null && resolvedKeystore.exists()) {
                 storeFile = resolvedKeystore
-                storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
-                    ?: keystoreProperties.getProperty("storePassword")
-                keyAlias = System.getenv("PLAY_KEY_ALIAS")
-                    ?: keystoreProperties.getProperty("keyAlias")
-                keyPassword = System.getenv("PLAY_KEY_PASSWORD")
-                    ?: keystoreProperties.getProperty("keyPassword")
+                storePassword =
+                    System.getenv("PLAY_KEYSTORE_PASSWORD")
+                        ?: keystoreProperties.getProperty("storePassword")
+                keyAlias =
+                    System.getenv("PLAY_KEY_ALIAS")
+                        ?: keystoreProperties.getProperty("keyAlias")
+                keyPassword =
+                    System.getenv("PLAY_KEY_PASSWORD")
+                        ?: keystoreProperties.getProperty("keyPassword")
             }
         }
     }
