@@ -73,19 +73,28 @@ class SlabGaugeUiTest {
 
         composeRule.onNodeWithTag("nav_roi").performClick()
         composeRule.onNodeWithTag("roi_verdict_banner").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_save_roi_log").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_save_roi_log")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("% Hit", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
 
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("switch_debug_pro_preview")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("nav_caliper").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_ai_triage").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_ai_triage")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_run_ai_analysis").fetchSemanticsNodes().isNotEmpty()
         }
