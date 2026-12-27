@@ -127,11 +127,14 @@ object SubmissionPdfGenerator {
             append("SLABGAUGE PRE-SUBMISSION MANIFEST\\n")
             append("Cards: ${cards.size} | Declared: $${"%.2f".format(totalDeclared)}\\n")
             cards.forEach { c ->
-                append("${c.cardName} (${c.targetCompany}) L/R ${c.leftPct}:${c.rightPct} Grade ${c.projectedGrade}\\n")
+                val row = "${c.cardName} (${c.targetCompany}) L/R ${c.leftPct}:${c.rightPct} Grade ${c.projectedGrade}"
+                append("$row\\n")
             }
         }.replace("(", "\\(").replace(")", "\\)")
         val content = "BT /F1 11 Tf 36 780 Td ($lines) Tj ET"
-        val pdf = "%PDF-1.4\n1 0 obj<<>>endobj\n2 0 obj<< /Length ${content.length} >>stream\n$content\nendstream\nendobj\n%%EOF\n"
+        val pdf =
+            "%PDF-1.4\n1 0 obj<<>>endobj\n2 0 obj<< /Length ${content.length} >>stream\n" +
+                "$content\nendstream\nendobj\n%%EOF\n"
         outFile.writeText(pdf)
     }
 }
