@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -50,7 +51,7 @@ class SlabGaugeUiTest {
 
         composeRule.onNodeWithTag("nav_binder").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTextSafe(composeRule, "Charizard Base Holo")
+            composeRule.onAllNodesWithText("Charizard Base Holo").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Charizard Base Holo").assertIsDisplayed()
 
@@ -112,15 +113,5 @@ class SlabGaugeUiTest {
             ),
         )
         assertTrue(pdf.exists() && pdf.length() > 100L)
-    }
-
-    private fun androidx.compose.ui.test.junit4.ComposeTestRule.onAllNodesWithTextSafe(
-        rule: androidx.compose.ui.test.junit4.ComposeTestRule,
-        text: String,
-    ): Boolean {
-        return runCatching {
-            rule.onNodeWithText(text).assertIsDisplayed()
-            true
-        }.getOrDefault(false)
     }
 }

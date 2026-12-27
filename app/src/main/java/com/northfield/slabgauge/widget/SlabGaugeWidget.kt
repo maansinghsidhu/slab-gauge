@@ -23,6 +23,7 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -110,7 +111,7 @@ private fun SlabGaugeWidgetContent(
                         fontWeight = FontWeight.Bold,
                     ),
                 )
-                Spacer(modifier = GlanceModifier.padding(horizontal = 6.dp))
+                Spacer(modifier = GlanceModifier.width(6.dp))
                 Text(
                     text = context.getString(R.string.widget_gem_count, summary.gemMintCandidates),
                     style = TextStyle(

@@ -40,6 +40,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -54,7 +55,7 @@ import com.northfield.slabgauge.data.local.CardEntryEntity
 import com.northfield.slabgauge.domain.model.GradingCompany
 import com.northfield.slabgauge.ui.AiTriageState
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SaveCardBottomSheet(
     defaultCompany: GradingCompany,
@@ -206,7 +207,7 @@ fun SaveCardBottomSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AiParallelTriageSheet(
     aiState: AiTriageState,
@@ -311,7 +312,7 @@ fun AiParallelTriageSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ProPaywallSheet(
     entitlement: EntitlementState,
@@ -457,6 +458,7 @@ fun ProPaywallSheet(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeleteCardConfirmDialog(
     card: CardEntryEntity,
