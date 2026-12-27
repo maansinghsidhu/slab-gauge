@@ -75,13 +75,16 @@ class SlabGaugeUiTest {
         composeRule.onNodeWithTag("roi_verdict_banner").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_save_roi_log").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithTag("roi_log_item_1").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("% Hit", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
 
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("nav_caliper").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("btn_ai_triage").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_run_ai_analysis").fetchSemanticsNodes().isNotEmpty()

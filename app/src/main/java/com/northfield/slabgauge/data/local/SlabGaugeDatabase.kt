@@ -17,13 +17,31 @@ abstract class SlabGaugeDatabase : RoomDatabase() {
         @Volatile
         private var instance: SlabGaugeDatabase? = null
 
-        fun getInstance(context: Context): SlabGaugeDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    SlabGaugeDatabase::class.java,
-                    "slabgauge.db",
-                ).build().also { instance = it }
+        @Volatile
+        private var instanceContextHash: Int = 0
+
+        fun getInstance(context: Context): SlabGaugeDatabase {
+            val appCtx = context.applicationContext
+            val ctxHash = System.identityHashCode(appCtx)
+            val existing = instance
+            if (existing != null && instanceContextHash == ctxHash) {
+                return existing
             }
+            return synchronized(this) {
+                val doubleChecked = instance
+                if (doubleChecked != null && instanceContextHash == ctxHash) {
+                    doubleChecked
+                } else {
+                    Room.databaseBuilder(
+                        appCtx,
+                        SlabGaugeDatabase::class.java,
+                        "slabgauge.db",
+                    ).build().also {
+                        instance = it
+                        instanceContextHash = ctxHash
+                    }
+                }
+            }
+        }
     }
 }
