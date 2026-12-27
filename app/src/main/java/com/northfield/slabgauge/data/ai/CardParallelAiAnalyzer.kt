@@ -135,10 +135,11 @@ class CardParallelAiAnalyzer(context: Context) {
     }
 
     private fun defaultRecommendation(gradeResult: ProjectedGradeResult): String {
-        return if (gradeResult.projectedOverallGrade >= 9.5) {
-            "Projected ${gradeResult.projectedOverallGrade}: Strong candidate for Value/Regular submission."
+        val grade = gradeResult.projectedOverallGrade
+        return if (grade >= 9.5) {
+            "Projected $grade: Strong candidate for Value/Regular submission."
         } else {
-            "Projected ${gradeResult.projectedOverallGrade}: Verify slab-vs-raw ROI spread before paying fees."
+            "Projected $grade: Verify slab-vs-raw ROI spread before paying fees."
         }
     }
 

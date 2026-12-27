@@ -106,11 +106,11 @@ object CsvAndImportSanitizer {
     }
 
     private fun stripLeadingQuoteGuard(cell: String): String {
-        return if (cell.length >= 2 && cell.startsWith("'") && DANGEROUS_PREFIXES.contains(cell[1])) {
-            cell.drop(1)
-        } else {
-            cell
-        }
+        val hasDangerousGuard =
+            cell.length >= 2 &&
+                cell.startsWith("'") &&
+                DANGEROUS_PREFIXES.contains(cell[1])
+        return if (hasDangerousGuard) cell.drop(1) else cell
     }
 
     private fun splitCsvCells(line: String): List<String> {

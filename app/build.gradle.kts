@@ -154,6 +154,7 @@ spotless {
                 "ktlint_standard_parameter-list-wrapping" to "disabled",
                 "ktlint_standard_chain-method-continuation" to "disabled",
                 "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_function-expression-body" to "disabled",
                 "ktlint_standard_class-signature" to "disabled",
                 "ktlint_standard_string-template-indent" to "disabled",
                 "ktlint_standard_backing-property-naming" to "disabled",
