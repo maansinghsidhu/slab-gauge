@@ -351,9 +351,11 @@ class SlabGaugeViewModel @JvmOverloads constructor(
                 updatedAtEpochMs = System.currentTimeMillis(),
             )
             dao.upsertCard(entity)
-            SlabGaugeWidgetUpdater.refreshAll(app)
             workspaceFlow.update { it.copy(showSaveSheet = false) }
             eventsMutable.tryEmit(UiOneShotEvent.ShowMessage("Saved $cardName"))
+            launch(Dispatchers.IO) {
+                SlabGaugeWidgetUpdater.refreshAll(app)
+            }
         }
     }
 

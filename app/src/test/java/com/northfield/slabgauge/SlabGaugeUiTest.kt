@@ -50,7 +50,9 @@ class SlabGaugeUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("input_save_card_name").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("input_save_card_name").performTextInput("Charizard Base Holo")
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_save_confirm").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("input_save_card_name").fetchSemanticsNodes().isEmpty()
