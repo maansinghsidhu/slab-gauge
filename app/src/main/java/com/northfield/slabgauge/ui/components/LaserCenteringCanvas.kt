@@ -21,9 +21,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -77,8 +77,9 @@ fun LaserCenteringCanvas(
     val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
     val labelTextColor = MaterialTheme.colorScheme.onSurface
 
-    val loadedBitmap by produceState<ImageBitmap?>(initialValue = null, photoUriString) {
-        value = if (photoUriString.isNullOrBlank()) {
+    var loadedBitmap by remember(photoUriString) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(photoUriString) {
+        loadedBitmap = if (photoUriString.isNullOrBlank()) {
             null
         } else {
             withContext(Dispatchers.IO) {
