@@ -1,0 +1,10 @@
+Derecelendirme ücretlerine $20 ila $75 harcamadan önce ticaret ve spor kartı ortalamasını alt piksel hassasiyetiyle ölçün.
+
+SlabGauge; 4 eksenli lazer kenar kumpası, köşe ve yüzey kusur kriteri, derecelendirme ROI başa baş hesaplayıcısı ve çevrimdışı gönderim klasörü defterini şık bir arayüzde birleştirir.
+
+Temel Özellikler:
+- 4 Eksenli Lazer Ortalama Tuvali: Kartın dış kenarlarını ve iç baskı sınırlarını bağımsız olarak hizalayın.
+- Derecelendirme Sınırı ve Kusur Kriteri: PSA, BGS, CGC ve SGC toleranslarına göre köşe ve yüzey aşınmasını değerlendirin.
+- Derecelendirme ROI Labı: Ham maliyet ve gem olasılığı üzerinden net kâr ve başa baş noktasını hesaplayın.
+- Çevrimdışı Gönderim Klasörü: Koleksiyonunuzu ve gönderim kuyruğunuzu takip edin.
+- SlabGauge Pro: Gemini 2.5 Flash Paralel ID ve Kusur Triyajı, PSA/BGS/CGC Manifesto PDF dışa aktarımı ve bulut eşitlemeyi açın!

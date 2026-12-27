@@ -1,0 +1,1 @@
+Versione iniziale di SlabGauge: calibro laser per centratura a 4 assi, tolleranze PSA/BGS/CGC/SGC, lente macro a 4 angoli, calcolatore ROI di gradazione, registro offline, widget Glance e strumenti Pro AI e PDF.

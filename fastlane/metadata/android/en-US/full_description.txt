@@ -1,0 +1,16 @@
+Measure trading card and sports card centering with sub-pixel precision before you spend $20 to $75 on grading fees.
+
+SlabGauge combines a 4-axis laser border caliper, a corner and surface defect rubric, a grading ROI breakeven calculator, and an offline submission binder ledger in a crisp Swiss-utility workspace.
+
+FREE OFFLINE TOOLKIT (NO ADS, NO ACCOUNT WALL):
+• 4-Axis Laser Centering Canvas: Drag independent outer card borders and inner print-frame guides or nudge in 0.1% increments with haptic snap feedback.
+• Multi-Company Tolerance Badges: Instantly verify Left:Right and Top:Bottom ratios against PSA 10, BGS 9.5/10, CGC 10, and SGC 10 centering standards.
+• Tilt Correction & 4-Corner Macro Loupe: Inspect top-left, top-right, bottom-left, and bottom-right corners from CameraX captures, Photo Picker, or Android Share Sheet images.
+• Grading ROI Breakeven Calculator: Factor raw card cost, grading fee, shipping, hit probability, and miss-grade value to decide Submit vs. Hold Raw.
+• Local Binder Ledger & Glance Widget: Track queued cards, declared totals, and export or import CSV files cleanly offline.
+
+SLABGAUGE PRO (OPTIONAL UPGRADE):
+• Gemini 2.5 Flash Parallel & Corner Triage: Disambiguate holo/prizm parallels and pre-screen edge silvering or print lines.
+• Pre-Submission PDF Manifest: Export formatted PSA/BGS/CGC submission manifests with centering ratios and declared values.
+• Multi-Device Cloud Binder Sync: Optional Google Sign-In syncing across devices.
+• Multi-Binder Hit-Rate Analytics: Track Gem-10 conversion rates across binders.

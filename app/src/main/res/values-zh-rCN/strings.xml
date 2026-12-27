@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabGauge</string>
+    <string name="app_tagline">四轴卡片居中度 &amp; 评级 ROI 实验室</string>
+
+    <!-- Navigation & Shortcuts -->
+    <string name="nav_caliper">卡尺</string>
+    <string name="nav_roi">ROI 实验室</string>
+    <string name="nav_binder">卡册</string>
+    <string name="nav_settings">设置</string>
+    <string name="shortcut_caliper_short">卡尺</string>
+    <string name="shortcut_caliper_long">打开四轴居中卡尺</string>
+    <string name="shortcut_roi_short">ROI 实验室</string>
+    <string name="shortcut_roi_long">打开评级 ROI 计算器</string>
+    <string name="shortcut_binder_short">卡册</string>
+    <string name="shortcut_binder_long">打开送评卡册台账</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_title">SlabGauge 队列</string>
+    <string name="widget_subtitle">送评队列 &amp; 卡册</string>
+    <string name="widget_queued_count">已排队 %1$d 张</string>
+    <string name="widget_gem_count">%1$d 个满分品相</string>
+    <string name="widget_declared_total">申报价值：%1$s</string>
+    <string name="widget_open_caliper">测量卡片</string>
+    <string name="widget_empty_hint">暂无保存的卡片</string>
+
+    <!-- Caliper Lab Screen -->
+    <string name="caliper_title">四轴激光卡尺</string>
+    <string name="caliper_subtitle" formatted="false">拖动外框（蓝）与内框（红）导轨或以 0.1% 步长微调</string>
+    <string name="caliper_btn_photo">照片</string>
+    <string name="caliper_btn_camera">相机</string>
+    <string name="caliper_btn_reset">重置</string>
+    <string name="caliper_btn_save">保存到卡册</string>
+    <string name="caliper_btn_ai_triage">AI 闪卡版别 &amp; 角落筛查</string>
+    <string name="caliper_ratio_lr">左/右 %1$.1f : %2$.1f</string>
+    <string name="caliper_ratio_tb">上/下 %1$.1f : %2$.1f</string>
+    <string name="caliper_worst_axis">最差比例 %1$.1f/%2$.1f</string>
+    <string name="caliper_tilt_label">倾斜校正：%1$+.1f°</string>
+    <string name="caliper_loupe_label">四角微距放大镜</string>
+    <string name="caliper_guide_selector">活动导轨</string>
+    <string name="guide_outer_left">外框 左</string>
+    <string name="guide_outer_right">外框 右</string>
+    <string name="guide_outer_top">外框 上</string>
+    <string name="guide_outer_bottom">外框 下</string>
+    <string name="guide_inner_left">内框 左</string>
+    <string name="guide_inner_right">内框 右</string>
+    <string name="guide_inner_top">内框 上</string>
+    <string name="guide_inner_bottom">内框 下</string>
+    <string name="nudge_left">向左微调</string>
+    <string name="nudge_right">向右微调</string>
+    <string name="nudge_up">向上微调</string>
+    <string name="nudge_down">向下微调</string>
+    <string name="preset_centered">50/50 标准</string>
+    <string name="preset_borderline">56/44 边缘</string>
+    <string name="preset_offcenter">64/36 偏心</string>
+
+    <!-- Grading Tolerances & Defect Rubric -->
+    <string name="grade_ceiling_header">评级机构居中度 &amp; 瑕疵上限</string>
+    <string name="projected_grade_label">预估评分</string>
+    <string name="corner_rubric_header">四角 &amp; 表面评分细则</string>
+    <string name="corner_tl">左上角</string>
+    <string name="corner_tr">右上角</string>
+    <string name="corner_bl">左下角</string>
+    <string name="corner_br">右下角</string>
+    <string name="surface_wear_label">表面 / 印刷线</string>
+    <string name="edge_wear_label">边缘反光银边</string>
+    <string name="severity_sharp">完美 (10)</string>
+    <string name="severity_micro">微瑕 (9.5)</string>
+    <string name="severity_nick">白边 (9)</string>
+    <string name="severity_ding">磕碰 (8)</string>
+    <string name="rubric_flag_ok">边缘与四角完好，支持冲击 Gem-Mint 满分。</string>
+    <string name="rubric_flag_centering">居中度超过 55/45 — Gem-10 评级上限受限。</string>
+    <string name="rubric_flag_defect">角部或表面磨损限制了整体评级上限。</string>
+
+    <!-- Save Card Sheet -->
+    <string name="save_sheet_title">将卡片记录至送评卡册</string>
+    <string name="field_card_name">卡片名称 &amp; 球员 / 角色</string>
+    <string name="field_set_parallel">系列 / 年份 / 闪卡版别</string>
+    <string name="field_binder_name">卡册名称</string>
+    <string name="field_target_company">目标评级机构</string>
+    <string name="field_declared_value">申报砖盒价值 ($)</string>
+    <string name="field_queue_for_submission">加入下次送评队列</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存卡片</string>
+    <string name="action_delete">删除</string>
+    <string name="action_confirm">确认</string>
+    <string name="error_card_name_required">保存前请输入卡片名称。</string>
+    <string name="toast_card_saved">已保存至卡册台账</string>
+
+    <!-- ROI Lab Screen -->
+    <string name="roi_title">评级 ROI 实验室</string>
+    <string name="roi_subtitle">计算保本砖盒价值与预期评级增值收益</string>
+    <string name="roi_raw_cost">生卡成本 ($)</string>
+    <string name="roi_grading_fee">评级费 ($)</string>
+    <string name="roi_shipping_fee">运费 &amp; 保险 ($)</string>
+    <string name="roi_raw_market">当前生卡市场价 ($)</string>
+    <string name="roi_target_slab">目标砖盒价值 ($)</string>
+    <string name="roi_fallthrough_slab">低评级价值 ($)</string>
+    <string name="roi_success_prob">满分命中概率：%1$d%%</string>
+    <string name="roi_sync_from_caliper">采用卡尺评分 %1$.1f</string>
+    <string name="roi_verdict_submit">建议送评 — 期望收益为正</string>
+    <string name="roi_verdict_borderline">边缘状态 — 利润空间较小</string>
+    <string name="roi_verdict_hold">建议生卡保留 — 增值空间有限</string>
+    <string name="roi_total_basis">总投入成本</string>
+    <string name="roi_expected_value">预期砖盒价值</string>
+    <string name="roi_net_profit">预期净利润</string>
+    <string name="roi_breakeven_target">保本砖盒价值</string>
+    <string name="roi_btn_save_log">保存 ROI 方案</string>
+    <string name="roi_recent_logs">已保存的 ROI 方案</string>
+    <string name="roi_empty_logs">暂无保存的 ROI 方案。调整成本后点击保存。</string>
+
+    <!-- Binder Ledger Screen -->
+    <string name="binder_title">送评卡册</string>
+    <string name="binder_search_hint">搜索卡片、系列或卡册…</string>
+    <string name="binder_filter_all">全部</string>
+    <string name="binder_filter_queued">已排队</string>
+    <string name="binder_filter_gem">Gem 10</string>
+    <string name="binder_export_csv">导出 CSV</string>
+    <string name="binder_export_pdf">送评 PDF 清单 (Pro)</string>
+    <string name="binder_import_csv">导入 CSV</string>
+    <string name="binder_cloud_sync">云端同步 (Pro)</string>
+    <string name="binder_empty_title">您的送评卡册为空</string>
+    <string name="binder_empty_body">在四轴激光卡尺上测量卡片，以记录居中比例、角部评级与送评 ROI。</string>
+    <string name="binder_empty_cta">打开卡尺</string>
+    <string name="binder_delete_title">删除卡片条目？</string>
+    <string name="binder_delete_body">是否从本地卡册台账中移除 %1$s？</string>
+    <string name="binder_summary_cards">%1$d 张卡片</string>
+    <string name="binder_summary_queued">已排队 %1$d 张</string>
+    <string name="binder_summary_value">总价值 %1$s</string>
+    <string name="binder_toggle_queue">已排队</string>
+    <string name="binder_analytics_title">卡册 ROI &amp; 命中率分析</string>
+
+    <!-- AI Triage Sheet -->
+    <string name="ai_sheet_title">Gemini 2.5 Flash 卡片与瑕疵筛查</string>
+    <string name="ai_notes_hint">可选卡片备注（系列编号、全息纹理、边缘反光等）…</string>
+    <string name="ai_btn_run">运行闪卡版别 &amp; 瑕疵筛查</string>
+    <string name="ai_loading">正在分析闪卡版别与角部容差…</string>
+    <string name="ai_result_edition">检测到的版别 / 闪卡类型</string>
+    <string name="ai_result_risks">边缘 &amp; 表面预先筛查</string>
+    <string name="ai_result_recommendation">送评决策建议</string>
+    <string name="ai_offline_badge">离线 / 启发式预览模式</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 已激活</string>
+
+    <!-- Paywall & Pro -->
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">免费</string>
+    <string name="paywall_title">解锁 SlabGauge Pro</string>
+    <string name="paywall_subtitle">专为硬核收藏家与批量送评玩家打造</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 闪卡版别识别 &amp; 角部白边筛查</string>
+    <string name="paywall_feat_pdf">PSA / BGS / CGC 送评清单 PDF 导出</string>
+    <string name="paywall_feat_sync">多设备 Cloud Firestore 卡册云端同步</string>
+    <string name="paywall_feat_analytics">多卡册 ROI 分析 &amp; 命中率追踪器</string>
+    <string name="plan_yearly_title">年度 Pro 版</string>
+    <string name="plan_yearly_price">$29.99 / 年</string>
+    <string name="plan_yearly_badge">超值推荐</string>
+    <string name="plan_monthly_title">月度 Pro 版</string>
+    <string name="plan_monthly_price">$4.99 / 月</string>
+    <string name="plan_lifetime_title">永久买断版</string>
+    <string name="plan_lifetime_price">$49.99 一次性买断</string>
+    <string name="paywall_cta_subscribe">通过 %1$s 继续</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_pending">等待应用商店确认…</string>
+    <string name="paywall_unlocked">SlabGauge Pro 已在此设备上激活。</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">设置 &amp; 云端同步</string>
+    <string name="settings_section_account">Google 账号 &amp; 云同步</string>
+    <string name="settings_signed_out">仅本地模式。可选择登录以在多设备间同步 Pro 卡册。</string>
+    <string name="settings_signed_in">已登录为 %1$s</string>
+    <string name="settings_btn_signin">使用 Google 登录</string>
+    <string name="settings_btn_signout">退出登录</string>
+    <string name="settings_btn_sync_now">将卡册同步至云端</string>
+    <string name="settings_section_appearance">外观 &amp; 校准</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_sub">使用壁纸色调替代默认的瑞士钴蓝主题</string>
+    <string name="settings_default_grader">默认评级机构</string>
+    <string name="settings_section_pro">SlabGauge Pro &amp; 订阅</string>
+    <string name="settings_upgrade_cta">查看 Pro 方案</string>
+    <string name="settings_debug_pro_preview">调试 / QA Pro 预览</string>
+    <string name="settings_debug_pro_preview_sub">在本地切换 Pro 功能以进行离线 QA 验证</string>
+    <string name="settings_section_legal">隐私 &amp; 数据</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_version">版本 %1$s (%2$d)</string>
+
+    <!-- Camera & Permissions -->
+    <string name="camera_permission_needed">需要相机权限才能实时框选卡片。您也可以从相册选择导入。</string>
+    <string name="camera_grant_permission">授予相机权限</string>
+    <string name="camera_capture_btn">拍摄卡片框</string>
+    <string name="camera_close_btn">关闭相机</string>
+    <string name="generic_error_retry">重试</string>
+</resources>

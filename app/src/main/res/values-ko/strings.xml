@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabGauge</string>
+    <string name="app_tagline">4축 카드 센더링 &amp; 등급 ROI 랩</string>
+
+    <!-- Navigation & Shortcuts -->
+    <string name="nav_caliper">캘리퍼</string>
+    <string name="nav_roi">ROI 랩</string>
+    <string name="nav_binder">바인더</string>
+    <string name="nav_settings">설정</string>
+    <string name="shortcut_caliper_short">캘리퍼</string>
+    <string name="shortcut_caliper_long">4축 센더링 캘리퍼 열기</string>
+    <string name="shortcut_roi_short">ROI 랩</string>
+    <string name="shortcut_roi_long">등급 ROI 계산기 열기</string>
+    <string name="shortcut_binder_short">바인더</string>
+    <string name="shortcut_binder_long">제출 바인더 장부 열기</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_title">SlabGauge 대기열</string>
+    <string name="widget_subtitle">제출 대기열 &amp; 바인더</string>
+    <string name="widget_queued_count">대기 중 %1$d개</string>
+    <string name="widget_gem_count">Gem-10 %1$d개</string>
+    <string name="widget_declared_total">신고가: %1$s</string>
+    <string name="widget_open_caliper">카드 측정</string>
+    <string name="widget_empty_hint">저장된 카드가 없습니다</string>
+
+    <!-- Caliper Lab Screen -->
+    <string name="caliper_title">4축 레이저 캘리퍼</string>
+    <string name="caliper_subtitle" formatted="false">외부(파란색) 및 내부(빨간색) 가이드를 드래그하거나 0.1%씩 미세 조정하세요</string>
+    <string name="caliper_btn_photo">사진</string>
+    <string name="caliper_btn_camera">카메라</string>
+    <string name="caliper_btn_reset">초기화</string>
+    <string name="caliper_btn_save">바인더에 저장</string>
+    <string name="caliper_btn_ai_triage">AI 패럴렐 &amp; 모서리 판정</string>
+    <string name="caliper_ratio_lr">좌/우 %1$.1f : %2$.1f</string>
+    <string name="caliper_ratio_tb">상/하 %1$.1f : %2$.1f</string>
+    <string name="caliper_worst_axis">최악 비율 %1$.1f/%2$.1f</string>
+    <string name="caliper_tilt_label">기울기 보정: %1$+.1f°</string>
+    <string name="caliper_loupe_label">4코너 매크로 돋보기</string>
+    <string name="caliper_guide_selector">활성 가이드</string>
+    <string name="guide_outer_left">외부 좌측</string>
+    <string name="guide_outer_right">외부 우측</string>
+    <string name="guide_outer_top">외부 상단</string>
+    <string name="guide_outer_bottom">외부 하단</string>
+    <string name="guide_inner_left">내부 좌측</string>
+    <string name="guide_inner_right">내부 우측</string>
+    <string name="guide_inner_top">내부 상단</string>
+    <string name="guide_inner_bottom">내부 하단</string>
+    <string name="nudge_left">왼쪽으로 이동</string>
+    <string name="nudge_right">오른쪽으로 이동</string>
+    <string name="nudge_up">위로 이동</string>
+    <string name="nudge_down">아래로 이동</string>
+    <string name="preset_centered">50/50 기준</string>
+    <string name="preset_borderline">56/44 허용</string>
+    <string name="preset_offcenter">64/36 치우침</string>
+
+    <!-- Grading Tolerances & Defect Rubric -->
+    <string name="grade_ceiling_header">등급사 센더링 &amp; 결함 상한</string>
+    <string name="projected_grade_label">예상 등급</string>
+    <string name="corner_rubric_header">4코너 &amp; 표면 평가 기준</string>
+    <string name="corner_tl">좌상단 코너</string>
+    <string name="corner_tr">우상단 코너</string>
+    <string name="corner_bl">좌하단 코너</string>
+    <string name="corner_br">우하단 코너</string>
+    <string name="surface_wear_label">표면 / 인쇄선</string>
+    <string name="edge_wear_label">가장자리 은백색 마모</string>
+    <string name="severity_sharp">완벽함 (10)</string>
+    <string name="severity_micro">미세함 (9.5)</string>
+    <string name="severity_nick">백화 (9)</string>
+    <string name="severity_ding">찍힘 (8)</string>
+    <string name="rubric_flag_ok">깨끗한 모서리와 코너가 Gem-Mint 판정을 뒷받침합니다.</string>
+    <string name="rubric_flag_centering">센더링이 55/45를 초과하여 — Gem-10 상한이 제한됩니다.</string>
+    <string name="rubric_flag_defect">코너 또는 표면 마모로 인해 전체 등급 상한이 제한됩니다.</string>
+
+    <!-- Save Card Sheet -->
+    <string name="save_sheet_title">제출 바인더에 카드 기록</string>
+    <string name="field_card_name">카드 이름 &amp; 선수 / 캐릭터</string>
+    <string name="field_set_parallel">세트 / 연도 / 패럴렐</string>
+    <string name="field_binder_name">바인더 이름</string>
+    <string name="field_target_company">목표 등급사</string>
+    <string name="field_declared_value">신고 슬랩 가치 ($)</string>
+    <string name="field_queue_for_submission">다음 제출 대기열에 추가</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_save">카드 저장</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_confirm">확인</string>
+    <string name="error_card_name_required">저장하기 전에 카드 이름을 입력하세요.</string>
+    <string name="toast_card_saved">바인더 장부에 저장되었습니다</string>
+
+    <!-- ROI Lab Screen -->
+    <string name="roi_title">등급 ROI 랩</string>
+    <string name="roi_subtitle">손익분기 슬랩 가치 및 예상 등급 상향 이익 계산</string>
+    <string name="roi_raw_cost">생카드 비용 ($)</string>
+    <string name="roi_grading_fee">등급 비용 ($)</string>
+    <string name="roi_shipping_fee">배송비 &amp; 보험료 ($)</string>
+    <string name="roi_raw_market">현재 생카드 시장가 ($)</string>
+    <string name="roi_target_slab">목표 슬랩 가치 ($)</string>
+    <string name="roi_fallthrough_slab">하위 등급 가치 ($)</string>
+    <string name="roi_success_prob">Gem 획득 확률: %1$d%%</string>
+    <string name="roi_sync_from_caliper">캘리퍼 등급 (%1$.1f) 사용</string>
+    <string name="roi_verdict_submit">제출 추천 — 기대값 플러스</string>
+    <string name="roi_verdict_borderline">경계선 — 마진 협소</string>
+    <string name="roi_verdict_hold">생카드로 보유 — 가치 상승 없음</string>
+    <string name="roi_total_basis">총 비용 기준</string>
+    <string name="roi_expected_value">예상 슬랩 가치</string>
+    <string name="roi_net_profit">예상 순이익</string>
+    <string name="roi_breakeven_target">손익분기 슬랩 가치</string>
+    <string name="roi_btn_save_log">ROI 시나리오 저장</string>
+    <string name="roi_recent_logs">저장된 ROI 시나리오</string>
+    <string name="roi_empty_logs">저장된 ROI 시나리오가 없습니다. 비용을 입력하고 저장을 누르세요.</string>
+
+    <!-- Binder Ledger Screen -->
+    <string name="binder_title">제출 바인더</string>
+    <string name="binder_search_hint">카드, 세트 또는 바인더 검색…</string>
+    <string name="binder_filter_all">전체</string>
+    <string name="binder_filter_queued">대기 중</string>
+    <string name="binder_filter_gem">Gem 10</string>
+    <string name="binder_export_csv">CSV 내보내기</string>
+    <string name="binder_export_pdf">제출용 PDF (Pro)</string>
+    <string name="binder_import_csv">CSV 가져오기</string>
+    <string name="binder_cloud_sync">클라우드 동기화 (Pro)</string>
+    <string name="binder_empty_title">제출 바인더가 비어 있습니다</string>
+    <string name="binder_empty_body">4축 레이저 캘리퍼로 카드를 측정하여 센더링 비율, 코너 등급, 제출 ROI를 기록하세요.</string>
+    <string name="binder_empty_cta">캘리퍼 열기</string>
+    <string name="binder_delete_title">카드 항목을 삭제하시겠습니까?</string>
+    <string name="binder_delete_body">로컬 바인더 장부에서 %1$s 을(를) 제거하시겠습니까?</string>
+    <string name="binder_summary_cards">카드 %1$d장</string>
+    <string name="binder_summary_queued">대기 중 %1$d개</string>
+    <string name="binder_summary_value">가치 %1$s</string>
+    <string name="binder_toggle_queue">대기 중</string>
+    <string name="binder_analytics_title">바인더 ROI &amp; 적중률 분석</string>
+
+    <!-- AI Triage Sheet -->
+    <string name="ai_sheet_title">Gemini 2.5 Flash 카드 &amp; 결함 트리아지</string>
+    <string name="ai_notes_hint">선택 사항 카드 메모 (세트 번호, 홀로 패턴, 모서리 백화 등)…</string>
+    <string name="ai_btn_run">패럴렐 &amp; 결함 트리아지 실행</string>
+    <string name="ai_loading">패럴렐 에디션 및 코너 공차 분석 중…</string>
+    <string name="ai_result_edition">감지된 에디션 / 패럴렐</string>
+    <string name="ai_result_risks">가장자리 &amp; 표면 사전 스크리닝</string>
+    <string name="ai_result_recommendation">제출 추천 의견</string>
+    <string name="ai_offline_badge">오프라인 / 미리보기 휴리스틱 모드</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 활성화됨</string>
+
+    <!-- Paywall & Pro -->
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">무료</string>
+    <string name="paywall_title">SlabGauge Pro 잠금 해제</string>
+    <string name="paywall_subtitle">진서한 수집가와 대량 제출 러너를 위해 설계됨</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 패럴렐 식별 &amp; 모서리 백화 트리아지</string>
+    <string name="paywall_feat_pdf">PSA / BGS / CGC 제출 매니페스트 PDF 내보내기</string>
+    <string name="paywall_feat_sync">멀티 기기 Cloud Firestore 바인더 동기화</string>
+    <string name="paywall_feat_analytics">멀티 바인더 ROI 분석 &amp; 적중률 추적기</string>
+    <string name="plan_yearly_title">연간 Pro</string>
+    <string name="plan_yearly_price">37,000₩ / 년</string>
+    <string name="plan_yearly_badge">최고 가성비</string>
+    <string name="plan_monthly_title">월간 Pro</string>
+    <string name="plan_monthly_price">6,500₩ / 월</string>
+    <string name="plan_lifetime_title">평생 소장판</string>
+    <string name="plan_lifetime_price">65,000₩ 일회성</string>
+    <string name="paywall_cta_subscribe">%1$s(으)로 계속하기</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_pending">스토어 승인 대기 중…</string>
+    <string name="paywall_unlocked">이 기기에서 SlabGauge Pro가 활성화되어 있습니다.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">설정 &amp; 클라우드 동기화</string>
+    <string name="settings_section_account">Google 계정 &amp; 클라우드 동기화</string>
+    <string name="settings_signed_out">로컬 전용 모드. 기기 간 Pro 바인더를 동기화하려면 선택적으로 로그인하세요.</string>
+    <string name="settings_signed_in">%1$s(으)로 로그인됨</string>
+    <string name="settings_btn_signin">Google로 로그인</string>
+    <string name="settings_btn_signout">로그아웃</string>
+    <string name="settings_btn_sync_now">바인더를 클라우드에 동기화</string>
+    <string name="settings_section_appearance">외관 &amp; 캘리브레이션</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_dynamic_color_sub">스위스 코발트 대신 배경화면 팔레트를 UI에 적용</string>
+    <string name="settings_default_grader">기본 등급사</string>
+    <string name="settings_section_pro">SlabGauge Pro &amp; 결제</string>
+    <string name="settings_upgrade_cta">Pro 플랜 보기</string>
+    <string name="settings_debug_pro_preview">디버그 / QA Pro 미리보기</string>
+    <string name="settings_debug_pro_preview_sub">오프라인 QA 검증을 위해 Pro 기능을 로컬에서 전환</string>
+    <string name="settings_section_legal">개인정보 보호 &amp; 데이터</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_version">버전 %1$s (%2$d)</string>
+
+    <!-- Camera & Permissions -->
+    <string name="camera_permission_needed">카드를 실시간으로 프레이밍하려면 카메라 권한이 필요합니다. 사진 선택기에서 가져올 수도 있습니다.</string>
+    <string name="camera_grant_permission">카메라 권한 허용</string>
+    <string name="camera_capture_btn">카드 프레임 촬영</string>
+    <string name="camera_close_btn">카메라 닫기</string>
+    <string name="generic_error_retry">재시도</string>
+</resources>

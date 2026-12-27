@@ -1,0 +1,1 @@
+Initial release of SlabGauge: 4-axis laser card centering caliper, PSA/BGS/CGC/SGC tolerance badges, 4-corner macro loupe, grading ROI calculator, offline binder ledger, Glance home widget, and SlabGauge Pro AI & PDF submission manifest tools.

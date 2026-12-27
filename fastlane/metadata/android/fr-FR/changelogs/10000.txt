@@ -1,0 +1,1 @@
+Version initiale de SlabGauge : pied à coulisse laser 4 axes, badges de tolérance PSA/BGS/CGC/SGC, loupe macro 4 coins, calculatrice de ROI de gradation, classeur hors ligne, widget Glance et outils de triage IA & manifeste PDF SlabGauge Pro.

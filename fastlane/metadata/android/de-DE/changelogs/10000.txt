@@ -1,0 +1,1 @@
+Erstversion von SlabGauge: 4-Achsen-Laser-Schieblehre, PSA/BGS/CGC/SGC-Toleranz-Badges, 4-Ecken-Makro-Lupe, Grading-ROI-Rechner, Offline-Ordner, Glance-Widget sowie SlabGauge Pro KI- & PDF-Einreichungs-Tools.

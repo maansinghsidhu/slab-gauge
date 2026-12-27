@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer slab frame in Electric Cobalt -->
+    <path
+        android:pathData="M31,22L77,22A4,4 0 0 1 81,26L81,82A4,4 0 0 1 77,86L31,86A4,4 0 0 1 27,82L27,26A4,4 0 0 1 31,22Z"
+        android:strokeWidth="3.2"
+        android:strokeColor="#2563EB" />
+    <!-- Inner print frame in Crimson Laser -->
+    <path
+        android:pathData="M37,30L71,30L71,76L37,76Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="#E11D48" />
+    <!-- Precision crosshair lines -->
+    <path
+        android:pathData="M54,18L54,36M54,70L54,90M22,53L39,53M69,53L86,53"
+        android:strokeWidth="2"
+        android:strokeColor="#F8FAFC" />
+    <!-- Center gauge pip -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M54,49A4,4 0 1,1 53.99,49Z" />
+</vector>
