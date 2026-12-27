@@ -1,6 +1,7 @@
 package com.northfield.slabgauge
 
 import android.app.Application
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.slabgauge.data.ai.CardParallelAiAnalyzer
@@ -55,7 +57,10 @@ class SlabGaugeUiTest {
         composeRule.onNodeWithTag("input_save_card_name").performTextReplacement("Charizard Base Holo")
         composeRule.onNodeWithTag("input_save_card_name").assertTextContains("Charizard Base Holo")
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("btn_save_confirm").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_save_confirm")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("input_save_card_name").fetchSemanticsNodes().isEmpty()
         }
@@ -81,7 +86,10 @@ class SlabGaugeUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_run_ai_analysis").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_run_ai_analysis").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_run_ai_analysis")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("ai_result_card").fetchSemanticsNodes().isNotEmpty()
         }

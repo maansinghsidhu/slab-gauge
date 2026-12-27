@@ -121,7 +121,7 @@ private data class LocalWorkspaceState(
     val pendingDeleteCard: CardEntryEntity? = null,
 )
 
-class SlabGaugeViewModel @JvmOverloads constructor(
+class SlabGaugeViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
 
