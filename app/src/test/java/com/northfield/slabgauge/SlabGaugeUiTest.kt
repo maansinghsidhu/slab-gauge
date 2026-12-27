@@ -9,7 +9,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.slabgauge.data.ai.CardParallelAiAnalyzer
 import com.northfield.slabgauge.data.export.SubmissionPdfGenerator
@@ -51,7 +51,7 @@ class SlabGaugeUiTest {
             composeRule.onAllNodesWithTag("input_save_card_name").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("input_save_card_name").performTextInput("Charizard Base Holo")
+        composeRule.onNodeWithTag("input_save_card_name").performTextReplacement("Charizard Base Holo")
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_save_confirm").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {

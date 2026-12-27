@@ -144,8 +144,10 @@ class SlabGaugeViewModel @JvmOverloads constructor(
         cloudSync.accountState,
     ) { arr ->
         val ws = arr[0] as LocalWorkspaceState
+
         @Suppress("UNCHECKED_CAST")
         val cards = arr[1] as List<CardEntryEntity>
+
         @Suppress("UNCHECKED_CAST")
         val roiLogs = arr[2] as List<RoiLogEntity>
         val prefs = arr[3] as AppPreferencesState
@@ -595,15 +597,13 @@ class SlabGaugeViewModel @JvmOverloads constructor(
         cloudSync.signOut()
     }
 
-    private fun parseRoiForm(form: RoiFormState): RoiInput {
-        return RoiInput(
-            rawCost = form.rawCost.toDoubleOrNull() ?: 0.0,
-            gradingFee = form.gradingFee.toDoubleOrNull() ?: 0.0,
-            shippingAndInsurance = form.shippingFee.toDoubleOrNull() ?: 0.0,
-            rawMarketValue = form.rawMarketValue.toDoubleOrNull() ?: 0.0,
-            targetSlabValue = form.targetSlabValue.toDoubleOrNull() ?: 0.0,
-            fallthroughValue = form.fallthroughValue.toDoubleOrNull() ?: 0.0,
-            hitProbabilityPct = form.hitProbabilityPct,
-        )
-    }
+    private fun parseRoiForm(form: RoiFormState): RoiInput = RoiInput(
+        rawCost = form.rawCost.toDoubleOrNull() ?: 0.0,
+        gradingFee = form.gradingFee.toDoubleOrNull() ?: 0.0,
+        shippingAndInsurance = form.shippingFee.toDoubleOrNull() ?: 0.0,
+        rawMarketValue = form.rawMarketValue.toDoubleOrNull() ?: 0.0,
+        targetSlabValue = form.targetSlabValue.toDoubleOrNull() ?: 0.0,
+        fallthroughValue = form.fallthroughValue.toDoubleOrNull() ?: 0.0,
+        hitProbabilityPct = form.hitProbabilityPct,
+    )
 }
