@@ -148,80 +148,20 @@ class CloudSyncManager(
                 .collection("items")
 
             for (card in localCards) {
-                val payload = mapOf(
-                    "localId" to card.id,
-                    "cardName" to card.cardName,
-                    "setAndParallel" to card.setAndParallel,
-                    "binderName" to card.binderName,
-                    "targetCompany" to card.targetCompany,
-                    "leftPct" to card.leftPct,
-                    "rightPct" to card.rightPct,
-                    "topPct" to card.topPct,
-                    "bottomPct" to card.bottomPct,
-                    "projectedGrade" to card.projectedGrade,
-                    "cornersSubgrade" to card.cornersSubgrade,
-                    "surfaceSubgrade" to card.surfaceSubgrade,
-                    "edgesSubgrade" to card.edgesSubgrade,
-                    "declaredValueUsd" to card.declaredValueUsd,
-                    "queuedForSubmission" to card.queuedForSubmission,
-                    "notes" to card.notes,
-                    "aiTriageSummary" to card.aiTriageSummary,
-                    "updatedAtEpochMs" to card.updatedAtEpochMs,
-                )
-                collectionRef.document("card_${card.id}").set(payload, SetOptions.merge()).await()
+                collectionRef.document("card_${card.id}")
+                    .set(cardToPayload(card), SetOptions.merge()).await()
             }
 
             val snapshot = collectionRef.get().await()
             val existingById = localCards.associateBy { it.id }
-            val mergedFromCloud = mutableListOf<CardEntryEntity>()
-            for (doc in snapshot.documents) {
-                val remoteId = doc.getLong("localId") ?: continue
-                val remoteUpdated = doc.getLong("updatedAtEpochMs") ?: 0L
-                val localMatch = existingById[remoteId]
-                if (localMatch == null || remoteUpdated > localMatch.updatedAtEpochMs) {
-                    mergedFromCloud.add(
-                        CardEntryEntity(
-                            id = if (localMatch != null) localMatch.id else 0L,
-                            cardName = doc.getString("cardName").orEmpty(),
-                            setAndParallel = doc.getString("setAndParallel").orEmpty(),
-                            binderName = doc.getString("binderName") ?: "Main Binder",
-                            targetCompany = doc.getString("targetCompany") ?: "PSA",
-                            leftPct = doc.getDouble("leftPct") ?: 50.0,
-                            rightPct = doc.getDouble("rightPct") ?: 50.0,
-                            topPct = doc.getDouble("topPct") ?: 50.0,
-                            bottomPct = doc.getDouble("bottomPct") ?: 50.0,
-                            projectedGrade = doc.getDouble("projectedGrade") ?: 9.0,
-                            cornersSubgrade = doc.getDouble("cornersSubgrade") ?: 9.5,
-                            surfaceSubgrade = doc.getDouble("surfaceSubgrade") ?: 9.5,
-                            edgesSubgrade = doc.getDouble("edgesSubgrade") ?: 9.5,
-                            declaredValueUsd = doc.getDouble("declaredValueUsd") ?: 0.0,
-                            queuedForSubmission = doc.getBoolean("queuedForSubmission") ?: false,
-                            notes = doc.getString("notes").orEmpty(),
-                            aiTriageSummary = doc.getString("aiTriageSummary").orEmpty(),
-                            photoUri = localMatch?.photoUri,
-                            updatedAtEpochMs = remoteUpdated,
-                        ),
-                    )
-                }
+            val mergedFromCloud = snapshot.documents.mapNotNull { doc ->
+                docToMergedEntity(doc, existingById)
             }
             if (mergedFromCloud.isNotEmpty()) {
                 dao.upsertCards(mergedFromCloud)
             }
 
-            val prefsSnapshot = preferences.getSnapshot()
-            firestore.collection("users")
-                .document(uid)
-                .collection("preferences")
-                .document("app_settings")
-                .set(
-                    mapOf(
-                        "defaultCompany" to prefsSnapshot.defaultCompany.name,
-                        "dynamicColorEnabled" to prefsSnapshot.dynamicColorEnabled,
-                        "updatedAtEpochMs" to System.currentTimeMillis(),
-                    ),
-                    SetOptions.merge(),
-                ).await()
-
+            syncPreferences(firestore, uid)
             preferences.setLastSyncEpoch(System.currentTimeMillis())
             localCards.size
         }.also { result ->
@@ -232,5 +172,78 @@ class CloudSyncManager(
                 )
             }
         }
+    }
+
+    private suspend fun syncPreferences(
+        firestore: FirebaseFirestore,
+        uid: String,
+    ) {
+        val prefsSnapshot = preferences.getSnapshot()
+        firestore.collection("users")
+            .document(uid)
+            .collection("preferences")
+            .document("app_settings")
+            .set(
+                mapOf(
+                    "defaultCompany" to prefsSnapshot.defaultCompany.name,
+                    "dynamicColorEnabled" to prefsSnapshot.dynamicColorEnabled,
+                    "updatedAtEpochMs" to System.currentTimeMillis(),
+                ),
+                SetOptions.merge(),
+            ).await()
+    }
+
+    private fun cardToPayload(card: CardEntryEntity): Map<String, Any?> = mapOf(
+        "localId" to card.id,
+        "cardName" to card.cardName,
+        "setAndParallel" to card.setAndParallel,
+        "binderName" to card.binderName,
+        "targetCompany" to card.targetCompany,
+        "leftPct" to card.leftPct,
+        "rightPct" to card.rightPct,
+        "topPct" to card.topPct,
+        "bottomPct" to card.bottomPct,
+        "projectedGrade" to card.projectedGrade,
+        "cornersSubgrade" to card.cornersSubgrade,
+        "surfaceSubgrade" to card.surfaceSubgrade,
+        "edgesSubgrade" to card.edgesSubgrade,
+        "declaredValueUsd" to card.declaredValueUsd,
+        "queuedForSubmission" to card.queuedForSubmission,
+        "notes" to card.notes,
+        "aiTriageSummary" to card.aiTriageSummary,
+        "updatedAtEpochMs" to card.updatedAtEpochMs,
+    )
+
+    private fun docToMergedEntity(
+        doc: com.google.firebase.firestore.DocumentSnapshot,
+        existingById: Map<Long, CardEntryEntity>,
+    ): CardEntryEntity? {
+        val remoteId = doc.getLong("localId") ?: return null
+        val remoteUpdated = doc.getLong("updatedAtEpochMs") ?: 0L
+        val localMatch = existingById[remoteId]
+        if (localMatch != null && remoteUpdated <= localMatch.updatedAtEpochMs) {
+            return null
+        }
+        return CardEntryEntity(
+            id = localMatch?.id ?: 0L,
+            cardName = doc.getString("cardName").orEmpty(),
+            setAndParallel = doc.getString("setAndParallel").orEmpty(),
+            binderName = doc.getString("binderName") ?: "Main Binder",
+            targetCompany = doc.getString("targetCompany") ?: "PSA",
+            leftPct = doc.getDouble("leftPct") ?: 50.0,
+            rightPct = doc.getDouble("rightPct") ?: 50.0,
+            topPct = doc.getDouble("topPct") ?: 50.0,
+            bottomPct = doc.getDouble("bottomPct") ?: 50.0,
+            projectedGrade = doc.getDouble("projectedGrade") ?: 9.0,
+            cornersSubgrade = doc.getDouble("cornersSubgrade") ?: 9.5,
+            surfaceSubgrade = doc.getDouble("surfaceSubgrade") ?: 9.5,
+            edgesSubgrade = doc.getDouble("edgesSubgrade") ?: 9.5,
+            declaredValueUsd = doc.getDouble("declaredValueUsd") ?: 0.0,
+            queuedForSubmission = doc.getBoolean("queuedForSubmission") ?: false,
+            notes = doc.getString("notes").orEmpty(),
+            aiTriageSummary = doc.getString("aiTriageSummary").orEmpty(),
+            photoUri = localMatch?.photoUri,
+            updatedAtEpochMs = remoteUpdated,
+        )
     }
 }

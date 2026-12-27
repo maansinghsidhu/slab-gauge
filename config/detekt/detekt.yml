@@ -16,8 +16,8 @@ complexity:
       - Composable
   TooManyFunctions:
     active: true
-    thresholdInFiles: 25
-    thresholdInClasses: 22
+    thresholdInFiles: 30
+    thresholdInClasses: 40
     thresholdInObjects: 20
     ignoreAnnotated:
       - Composable

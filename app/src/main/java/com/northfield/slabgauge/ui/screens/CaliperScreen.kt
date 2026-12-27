@@ -244,7 +244,12 @@ fun CaliperScreen(
                             },
                         )
                         NudgeIconButton(
-                            icon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = rightDesc) },
+                            icon = {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = rightDesc,
+                                )
+                            },
                             tag = "btn_nudge_right",
                             onClick = {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
