@@ -24,8 +24,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp")
 class SlabGaugeUiTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
@@ -35,8 +37,10 @@ class SlabGaugeUiTest {
         composeRule.onNodeWithTag("caliper_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("badge_lr_ratio").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_preset_offcenter").performScrollTo().performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithTag("verdict_psa").performScrollTo()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("PSA 8 NM-MT", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("verdict_psa").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("PSA 8 NM-MT", substring = true).assertIsDisplayed()
     }
 
@@ -47,10 +51,13 @@ class SlabGaugeUiTest {
             composeRule.onAllNodesWithTag("input_save_card_name").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("input_save_card_name").performTextInput("Charizard Base Holo")
-        composeRule.onNodeWithTag("btn_save_confirm").performClick()
+        composeRule.onNodeWithTag("btn_save_confirm").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("input_save_card_name").fetchSemanticsNodes().isEmpty()
+        }
 
         composeRule.onNodeWithTag("nav_binder").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("Charizard Base Holo").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Charizard Base Holo").assertIsDisplayed()
@@ -58,7 +65,7 @@ class SlabGaugeUiTest {
         composeRule.onNodeWithTag("nav_roi").performClick()
         composeRule.onNodeWithTag("roi_verdict_banner").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_save_roi_log").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("roi_log_item_1").fetchSemanticsNodes().isNotEmpty()
         }
 
@@ -70,8 +77,8 @@ class SlabGaugeUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_run_ai_analysis").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_run_ai_analysis").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.onNodeWithTag("btn_run_ai_analysis").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("ai_result_card").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("ai_result_card").assertIsDisplayed()

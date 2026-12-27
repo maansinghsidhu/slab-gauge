@@ -17,14 +17,13 @@ abstract class SlabGaugeDatabase : RoomDatabase() {
         @Volatile
         private var instance: SlabGaugeDatabase? = null
 
-        fun getInstance(context: Context): SlabGaugeDatabase {
-            return instance ?: synchronized(this) {
+        fun getInstance(context: Context): SlabGaugeDatabase =
+            instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     SlabGaugeDatabase::class.java,
                     "slabgauge.db",
                 ).build().also { instance = it }
             }
-        }
     }
 }

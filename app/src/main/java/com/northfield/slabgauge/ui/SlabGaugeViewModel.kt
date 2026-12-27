@@ -28,6 +28,7 @@ import com.northfield.slabgauge.domain.model.ProjectedGradeResult
 import com.northfield.slabgauge.domain.model.RoiInput
 import com.northfield.slabgauge.domain.model.RoiResult
 import com.northfield.slabgauge.widget.SlabGaugeWidgetUpdater
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,7 +41,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 enum class SlabGaugeTab {
     CALIPER,

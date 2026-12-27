@@ -53,10 +53,10 @@ import com.northfield.slabgauge.R
 import com.northfield.slabgauge.domain.model.CaliperBounds
 import com.northfield.slabgauge.domain.model.CaliperGuide
 import com.northfield.slabgauge.domain.model.CenteringMetrics
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun LaserCenteringCanvas(

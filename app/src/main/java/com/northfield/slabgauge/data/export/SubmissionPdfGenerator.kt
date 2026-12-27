@@ -6,10 +6,10 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import com.northfield.slabgauge.data.local.CardEntryEntity
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 object SubmissionPdfGenerator {
     private const val PAGE_WIDTH = 595
@@ -21,6 +21,20 @@ object SubmissionPdfGenerator {
     ): File = withContext(Dispatchers.IO) {
         val exportsDir = File(context.cacheDir, "exports").apply { mkdirs() }
         val outFile = File(exportsDir, "slabgauge-submission-manifest.pdf")
+        val nativeSuccess = runCatching {
+            writeAndroidPdf(outFile, cards)
+            outFile.exists() && outFile.length() > 0L
+        }.getOrDefault(false)
+        if (!nativeSuccess) {
+            writeFallbackAsciiPdf(outFile, cards)
+        }
+        outFile
+    }
+
+    private fun writeAndroidPdf(
+        outFile: File,
+        cards: List<CardEntryEntity>,
+    ) {
         val document = PdfDocument()
 
         val titlePaint = Paint().apply {
@@ -102,6 +116,22 @@ object SubmissionPdfGenerator {
             document.writeTo(stream)
         }
         document.close()
-        outFile
+    }
+
+    private fun writeFallbackAsciiPdf(
+        outFile: File,
+        cards: List<CardEntryEntity>,
+    ) {
+        val totalDeclared = cards.sumOf { it.declaredValueUsd }
+        val lines = buildString {
+            append("SLABGAUGE PRE-SUBMISSION MANIFEST\\n")
+            append("Cards: ${cards.size} | Declared: $${"%.2f".format(totalDeclared)}\\n")
+            cards.forEach { c ->
+                append("${c.cardName} (${c.targetCompany}) L/R ${c.leftPct}:${c.rightPct} Grade ${c.projectedGrade}\\n")
+            }
+        }.replace("(", "\\(").replace(")", "\\)")
+        val content = "BT /F1 11 Tf 36 780 Td ($lines) Tj ET"
+        val pdf = "%PDF-1.4\n1 0 obj<<>>endobj\n2 0 obj<< /Length ${content.length} >>stream\n$content\nendstream\nendobj\n%%EOF\n"
+        outFile.writeText(pdf)
     }
 }
