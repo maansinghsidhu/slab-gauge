@@ -50,8 +50,8 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.slabgauge.R
+import com.northfield.slabgauge.billing.BillingProductOffer
 import com.northfield.slabgauge.billing.EntitlementState
-import com.northfield.slabgauge.billing.ProPlanOffer
 import com.northfield.slabgauge.billing.ProPlanProduct
 import com.northfield.slabgauge.data.local.CardEntryEntity
 import com.northfield.slabgauge.domain.model.GradingCompany
@@ -433,7 +433,7 @@ fun ProPaywallSheet(
 
 @Composable
 private fun PaywallOfferCard(
-    offer: ProPlanOffer,
+    offer: BillingProductOffer,
     isSelected: Boolean,
     onClick: () -> Unit,
 ) {
