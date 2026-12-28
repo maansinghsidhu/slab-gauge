@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabGauge</string>
+    <string name="app_tagline">4軸カードセンering &amp; グレードROIラボ</string>
+
+    <!-- Navigation & Shortcuts -->
+    <string name="nav_caliper">キャリパー</string>
+    <string name="nav_roi">ROIラボ</string>
+    <string name="nav_binder">バインダー</string>
+    <string name="nav_settings">設定</string>
+    <string name="shortcut_caliper_short">キャリパー</string>
+    <string name="shortcut_caliper_long">4軸センeringキャリパーを開く</string>
+    <string name="shortcut_roi_short">ROIラボ</string>
+    <string name="shortcut_roi_long">グレードROI計算機を開く</string>
+    <string name="shortcut_binder_short">バインダー</string>
+    <string name="shortcut_binder_long">提出バインダー台帳を開く</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_title">SlabGauge キュー</string>
+    <string name="widget_subtitle">提出キュー &amp; バインダー</string>
+    <string name="widget_queued_count">キュー %1$d件</string>
+    <string name="widget_gem_count">Gem-10 %1$d件</string>
+    <string name="widget_declared_total">申告額: %1$s</string>
+    <string name="widget_open_caliper">カードを測定</string>
+    <string name="widget_empty_hint">保存されたカードはありません</string>
+
+    <!-- Caliper Lab Screen -->
+    <string name="caliper_title">4軸レーザーキャリパー</string>
+    <string name="caliper_subtitle" formatted="false">外側（青）と内側（赤）のガイドをドラッグするか、0.1%単位で微調整</string>
+    <string name="caliper_btn_photo">写真</string>
+    <string name="caliper_btn_camera">カメラ</string>
+    <string name="caliper_btn_reset">リセット</string>
+    <string name="caliper_btn_save">バインダーに保存</string>
+    <string name="caliper_btn_ai_triage">AIパラレル &amp; 角判定</string>
+    <string name="caliper_ratio_lr">左右 %1$.1f : %2$.1f</string>
+    <string name="caliper_ratio_tb">上下 %1$.1f : %2$.1f</string>
+    <string name="caliper_worst_axis">最悪比率 %1$.1f/%2$.1f</string>
+    <string name="caliper_tilt_label">傾き補正: %1$+.1f°</string>
+    <string name="caliper_loupe_label">4角マクロルーペ</string>
+    <string name="caliper_guide_selector">アクティブガイド</string>
+    <string name="guide_outer_left">外側 左</string>
+    <string name="guide_outer_right">外側 右</string>
+    <string name="guide_outer_top">外側 上</string>
+    <string name="guide_outer_bottom">外側 下</string>
+    <string name="guide_inner_left">内側 左</string>
+    <string name="guide_inner_right">内側 右</string>
+    <string name="guide_inner_top">内側 上</string>
+    <string name="guide_inner_bottom">内側 下</string>
+    <string name="nudge_left">左へ移動</string>
+    <string name="nudge_right">右へ移動</string>
+    <string name="nudge_up">上へ移動</string>
+    <string name="nudge_down">下へ移動</string>
+    <string name="preset_centered">50/50 基準</string>
+    <string name="preset_borderline">56/44 許容</string>
+    <string name="preset_offcenter">64/36 偏心</string>
+
+    <!-- Grading Tolerances & Defect Rubric -->
+    <string name="grade_ceiling_header">鑑定会社センering &amp; 欠陥上限</string>
+    <string name="projected_grade_label">予測グレード</string>
+    <string name="corner_rubric_header">4角 &amp; 表面評価基準</string>
+    <string name="corner_tl">左上角</string>
+    <string name="corner_tr">右上角</string>
+    <string name="corner_bl">左下角</string>
+    <string name="corner_br">右下角</string>
+    <string name="surface_wear_label">表面 / 印刷線</string>
+    <string name="edge_wear_label">エッジの白欠け</string>
+    <string name="severity_sharp">完璧 (10)</string>
+    <string name="severity_micro">微小 (9.5)</string>
+    <string name="severity_nick">白欠け (9)</string>
+    <string name="severity_ding">打痕 (8)</string>
+    <string name="rubric_flag_ok">きれいなエッジと角がGem-Mint評価を強力に裏付けます。</string>
+    <string name="rubric_flag_centering">センeringが55/45を超えています — Gem-10の上限が制限されます。</string>
+    <string name="rubric_flag_defect">角や表面の摩耗により、全体の上限グレードが制限されます。</string>
+
+    <!-- Save Card Sheet -->
+    <string name="save_sheet_title">提出バインダーにカードを記録</string>
+    <string name="field_card_name">カード名 &amp; 選手 / キャラクター</string>
+    <string name="field_set_parallel">セット / 年 / パラレル</string>
+    <string name="field_binder_name">バインダー名</string>
+    <string name="field_target_company">目標鑑定会社</string>
+    <string name="field_declared_value">申告スラブ価値 ($)</string>
+    <string name="field_queue_for_submission">次の提出待ちキューに追加</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">カードを保存</string>
+    <string name="action_delete">削除</string>
+    <string name="action_confirm">確認</string>
+    <string name="error_card_name_required">保存する前にカード名を入力してください。</string>
+    <string name="toast_card_saved">バインダー台帳に保存しました</string>
+
+    <!-- ROI Lab Screen -->
+    <string name="roi_title">グレードROIラボ</string>
+    <string name="roi_subtitle">損益分岐スラブ価値と予想鑑定利益を計算</string>
+    <string name="roi_raw_cost">生カード取得費 ($)</string>
+    <string name="roi_grading_fee">鑑定料 ($)</string>
+    <string name="roi_shipping_fee">送料 &amp; 保険料 ($)</string>
+    <string name="roi_raw_market">現在の生カード市場価値 ($)</string>
+    <string name="roi_target_slab">目標スラブ価値 ($)</string>
+    <string name="roi_fallthrough_slab">低グレード時の価値 ($)</string>
+    <string name="roi_success_prob">Gem獲得確率: %1$d%%</string>
+    <string name="roi_sync_from_caliper">キャリパー判定 (%1$.1f) を使用</string>
+    <string name="roi_verdict_submit">提出推奨 — 期待値プラス</string>
+    <string name="roi_verdict_borderline">境界線上 — 利益余地小</string>
+    <string name="roi_verdict_hold">生で保有 — 価値上昇なし</string>
+    <string name="roi_total_basis">総コスト基準</string>
+    <string name="roi_expected_value">期待スラブ価値</string>
+    <string name="roi_net_profit">予想純利益</string>
+    <string name="roi_breakeven_target">損益分岐スラブ価値</string>
+    <string name="roi_btn_save_log">ROIシナリオを保存</string>
+    <string name="roi_recent_logs">保存されたROIシナリオ</string>
+    <string name="roi_empty_logs">保存されたROIシナリオはありません。コストを入力して保存をタップしてください。</string>
+
+    <!-- Binder Ledger Screen -->
+    <string name="binder_title">提出バインダー</string>
+    <string name="binder_search_hint">カード、セット、バインダーを検索…</string>
+    <string name="binder_filter_all">すべて</string>
+    <string name="binder_filter_queued">キュー内</string>
+    <string name="binder_filter_gem">Gem 10</string>
+    <string name="binder_export_csv">CSVエクスポート</string>
+    <string name="binder_export_pdf">提出用PDF (Pro)</string>
+    <string name="binder_import_csv">CSVインポート</string>
+    <string name="binder_cloud_sync">クラウド同期 (Pro)</string>
+    <string name="binder_empty_title">提出バインダーは空です</string>
+    <string name="binder_empty_body">4軸レーザーキャリパーでカードを測定し、センering比率、角評価、提出ROIを記録しましょう。</string>
+    <string name="binder_empty_cta">キャリパーを開く</string>
+    <string name="binder_delete_title">カードのエントリを削除しますか？</string>
+    <string name="binder_delete_body">ローカルバインダー台帳から %1$s を削除しますか？</string>
+    <string name="binder_summary_cards">%1$d 枚のカード</string>
+    <string name="binder_summary_queued">キュー %1$d件</string>
+    <string name="binder_summary_value">価値 %1$s</string>
+    <string name="binder_toggle_queue">キュー内</string>
+    <string name="binder_analytics_title">バインダー ROI &amp; ヒット率分析</string>
+
+    <!-- AI Triage Sheet -->
+    <string name="ai_sheet_title">Gemini 2.5 Flash カード &amp; 欠陥トリアージ</string>
+    <string name="ai_notes_hint">カードのメモ（セット番号、ホロ柄、エッジの白欠けなど）…</string>
+    <string name="ai_btn_run">パラレル &amp; 欠陥トリアージを実行</string>
+    <string name="ai_loading">パラレル版および角の許容値を分析中…</string>
+    <string name="ai_result_edition">検出されたエディション / パラレル</string>
+    <string name="ai_result_risks">エッジ &amp; 表面事前スクリーニング</string>
+    <string name="ai_result_recommendation">提出の推奨判断</string>
+    <string name="ai_offline_badge">オフライン / プレビューヒューリスティックモード</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash アクティブ</string>
+
+    <!-- Paywall & Pro -->
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">無料</string>
+    <string name="paywall_title">SlabGauge Pro のロック解除</string>
+    <string name="paywall_subtitle">本格的なコレクターと大量提出ランナー向け</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash パラレル識別 &amp; 角白欠けトリアージ</string>
+    <string name="paywall_feat_pdf">PSA / BGS / CGC 提出マニフェストPDFエクスポート</string>
+    <string name="paywall_feat_sync">マルチデバイス Cloud Firestore バインダー同期</string>
+    <string name="paywall_feat_analytics">マルチバインダー ROI分析 &amp; ヒット率トラッカー</string>
+    <string name="plan_yearly_title">年間Proプラン</string>
+    <string name="plan_yearly_price">$29.99 / 年</string>
+    <string name="plan_yearly_badge">一番お得</string>
+    <string name="plan_monthly_title">月間Proプラン</string>
+    <string name="plan_monthly_price">$4.99 / 月</string>
+    <string name="plan_lifetime_title">買い切り永久版</string>
+    <string name="plan_lifetime_price">$49.99 一回払い</string>
+    <string name="paywall_cta_subscribe">%1$s で続行</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_pending">ストアの確認を待っています…</string>
+    <string name="paywall_unlocked">このデバイスで SlabGauge Pro が有効です。</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">設定 &amp; クラウド同期</string>
+    <string name="settings_section_account">Googleアカウント &amp; クラウド同期</string>
+    <string name="settings_signed_out">ローカル専用モード。デバイス間でProバインダーを同期するにはサインインしてください。</string>
+    <string name="settings_signed_in">%1$s としてサインイン中</string>
+    <string name="settings_btn_signin">Googleでサインイン</string>
+    <string name="settings_btn_signout">サインアウト</string>
+    <string name="settings_btn_sync_now">バインダーをクラウドに同期</string>
+    <string name="settings_section_appearance">外観 &amp; キャリブレーション</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_sub">スイスコバルトの代わりに壁紙パレットをUIに適用</string>
+    <string name="settings_default_grader">デフォルト鑑定会社</string>
+    <string name="settings_section_pro">SlabGauge Pro &amp; 請求</string>
+    <string name="settings_upgrade_cta">Proプランを表示</string>
+    <string name="settings_debug_pro_preview">デバッグ / QA Proプレビュー</string>
+    <string name="settings_debug_pro_preview_sub">オフラインQA検証用にPro機能をローカルで切り替え</string>
+    <string name="settings_section_legal">プライバシー &amp; データ</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_version">バージョン %1$s (%2$d)</string>
+
+    <!-- Camera & Permissions -->
+    <string name="camera_permission_needed">カードをライブでフレーミングするにはカメラアクセスが必要です。フォトピッカーからインポートすることもできます。</string>
+    <string name="camera_grant_permission">カメラアクセスを許可</string>
+    <string name="camera_capture_btn">カードフレームを撮影</string>
+    <string name="camera_close_btn">カメラを閉じる</string>
+    <string name="generic_error_retry">再試行</string>
+</resources>

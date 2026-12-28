@@ -1,0 +1,1 @@
+Rilis awal SlabGauge: caliper penyelarasan kartu laser 4-axis, lencana toleransi PSA/BGS/CGC/SGC, loupe makro 4-sudut, kalkulator ROI grading, buku besar binder offline, widget Glance, dan alat AI & PDF SlabGauge Pro.

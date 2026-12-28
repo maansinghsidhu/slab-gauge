@@ -1,0 +1,14 @@
+O SlabGauge combina um paquímetro laser de centralização de 4 eixos, rubrica de defeitos de cantos e superfície, calculadora de ROI de grading e um fichário de envios offline em um espaço de trabalho suíço e elegante.
+
+FERRAMENTAS GRATUITAS OFFLINE (SEM ANÚNCIOS, SEM CADASTRO OBRIGATÓRIO):
+• Tela de centralização a laser de 4 eixos: Arraste guias externas e internas ou ajuste em incrementos de 0.1% com feedback tátil.
+• Selos de tolerância multi-empresa: Verifique proporções E/D e S/I frente aos padrões PSA 10, BGS 9.5/10, CGC 10 e SGC 10.
+• Correção de inclinação e lupa macro de 4 cantos: Inspecione cantos a partir de capturas CameraX, seletor de fotos ou compartilhamento.
+• Calculadora de ROI de grading: Avalie custo bruto, taxa, frete, probabilidade de acerto e valor em caso de nota menor antes de gastar com taxas.
+• Registro de fichário local e widget: Acompanhe cartas na fila, totais declarados e importe/exporte CSV offline.
+
+SLABGAUGE PRO (ATUALIZAÇÃO OPCIONAL):
+• Triagem de paralelas e cantos com Gemini 2.5 Flash: Identifique variantes holo/prizm e pré-inhesione desgaste de bordas.
+• Manifesto PDF de envio: Exporte manifestos PSA/BGS/CGC formatados com proporções de centralização e valores declarados.
+• Sincronização cloud Firestore multidispositivo: Login opcional com Google.
+• Análise de taxa de sucesso multinfichário: Acompanhe taxas de conversão para Gem-10.

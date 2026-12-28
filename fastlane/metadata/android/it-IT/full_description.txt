@@ -1,0 +1,16 @@
+Misura la centratura delle carte collezionabili e sportive con precisione sub-pixel prima di spendere da 20 $ a 75 $ in commissioni di gradazione.
+
+SlabGauge combina un calibro laser per bordi a 4 assi, una rubrica per difetti di angoli e superficie, un calcolatore di pareggio ROI e un registro raccoglitore offline in un'efficiente interfaccia in stile svizzero.
+
+TOOLKIT OFFLINE GRATUITO (SENZA ANNUNCI, SENZA BLOCCHI ACCOUNT):
+• Canvas di centraggio laser a 4 assi: Trascina i bordi esterni e le guide interne della stampa o sposta con precisione dello 0,1% e feedback aptico.
+• Badge di tolleranza multi-ente: Verifica istantaneamente i rapporti Sinistra:Destra e Alto:Basso rispetto agli standard PSA 10, BGS 9.5/10, CGC 10 e SGC 10.
+• Correzione inclinazione & Lente macro a 4 angoli: Ispeziona gli angoli da acquisizioni CameraX, Photo Picker o condivisioni Android.
+• Calcolatore ROI di gradazione: Valuta costi grezza, commissione di gradazione, spedizione e probabilità di successo per decidere se inviare o tenere.
+• Registro raccoglitore offline & Widget: Tieni traccia delle carte in coda e dei totali dichiarati offline con file CSV.
+
+SLABGAUGE PRO (AGGIORNAMENTO OPZIONALE):
+• Triage parallele & angoli Gemini 2.5 Flash: Identifica varianti holo/prizm e pre-seleziona micro-sbiancamenti o linee di stampa.
+• Manifest PDF pre-invio: Esporta moduli PSA/BGS/CGC formattati con rapporti di centratura e valori dichiarati.
+• Sincronizzazione cloud multi-dispositivo: Accesso opzionale con Google Cloud Firestore.
+• Analisi tassi di successo: Monitora i tassi di conversione Gem-10 nei raccoglitori.

@@ -1,0 +1,14 @@
+SlabGauge combine un pied à coulisse laser de centrage 4 axes, un barème de défauts de coins et de surface, une calculatrice de seuil de rentabilité ROI et un classeur de soumission hors ligne dans un espace de travail utilitaire suisse.
+
+OUTILS HORS LIGNE GRATUITS (SANS PUBS, SANS COMPTE OBLIGATOIRE) :
+• Canecho de centrage laser 4 axes : Glissez les guides extérieurs et intérieurs ou ajustez par incréments de 0,1 % avec retour haptique.
+• Badges de tolérance multi-sociétés : Vérifiez instantanément les rapports G/D et H/B par rapport aux normes PSA 10, BGS 9.5/10, CGC 10 et SGC 10.
+• Correction d'inclinaison et loupe macro 4 coins : Inspectez les coins depuis CameraX, le sélecteur de photos ou le partage Android.
+• Calculatrice de ROI de gradation : Évaluez le coût d'achat brut, les frais de gradation, l'expédition, la probabilité de succès et la valeur en cas de sous-notation.
+• Classeur local et widget Glance : Suivez les cartes en attente, totaux déclarés et importez/exportez vos CSV hors ligne.
+
+SLABGAUGE PRO (MISE À NIVEAU OPTIONNELLE) :
+• Triage de parallèles & coins par Gemini 2.5 Flash : Identifiez les variantes holo/prizm et repérez l'usure des bords.
+• Manifeste de soumission PDF : Exportez des manifestes PSA/BGS/CGC formatés avec rapports de centrage et valeurs déclarées.
+• Synchro cloud Firestore multi-appareils : Connexion Google optionnelle.
+• Analytique du taux de réussite multi-classeur : Suivez les conversions Gem-10.

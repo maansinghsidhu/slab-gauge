@@ -1,0 +1,1 @@
+SlabGauge ilk sürümü: 4 eksenli lazer kart ortalama kumpası, PSA/BGS/CGC/SGC tolerans rozetleri, 4 köşeli makro büyüteç, derecelendirme ROI hesaplayıcısı, çevrimdışı klasör defteri, Glance ana ekran bileşeni ve SlabGauge Pro AI & PDF araçları.

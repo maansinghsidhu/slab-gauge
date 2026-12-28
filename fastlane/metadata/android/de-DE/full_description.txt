@@ -1,0 +1,14 @@
+SlabGauge kombiniert eine 4-Achsen-Laser-Zentrierschieblehre, eine Ecken- und Oberflächen-Defektrubrik, einen Grading-ROI-Break-Even-Rechner und einen Offline-Einreichungsordner in einem klaren Schweizer Design.
+
+KOSTENLOSE OFFLINE-TOOLS (KEINE WERBUNG, KEIN KONTOZWANG):
+• 4-Achsen-Laser-Zentrierleinwand: Äußere und innere Linien verschieben oder in 0,1%-Schritten mit haptischem Feedback anpassen.
+• Multi-Grading-Toleranz-Badges: Vergleichen Sie L/R- und O/U-Verhältnisse sofort mit PSA 10-, BGS 9.5/10-, CGC 10- und SGC 10-Standards.
+• Neigungskorrektur & 4-Ecken-Makro-Lupe: Untersuchen Sie Ecken aus CameraX-Aufnahmen, Fotoauswahl oder geteilten Bildern.
+• Grading-ROI-Rechner: Kalkulieren Sie Rohkaufpreis, Grading-Gebühren, Versand, Trefferwahrscheinlichkeit und Minderwert vor den Einreichungsgebühren.
+• Lokaler Ordner & Glance-Widget: Verfolgen Sie vorgemerkte Karten, deklarierte Summen und importieren/exportieren Sie CSVs offline.
+
+SLABGAUGE PRO (OPTIONTALES UPGRADE):
+• Gemini 2.5 Flash Parallel- & Ecken-Analyse: Holo/Prizm-Varianten identifizieren und Kantensilberung vorsortieren.
+• Einreichungs-Manifest als PDF: Formatierte PSA/BGS/CGC-Manifeste mit Zentrierungsverhältnissen exportieren.
+• Multi-Device Cloud Firestore Ordner-Sync: Optionaler Google-Login.
+• Multi-Ordner Trefferquoten-Analyse: Gem-10-Konversionsraten über Ordner hinweg verfolgen.

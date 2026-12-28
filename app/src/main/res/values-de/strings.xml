@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabGauge</string>
+    <string name="app_tagline">4-Achsen Karten-Zentrierung &amp; Grading ROI Lab</string>
+
+    <!-- Navigation & Shortcuts -->
+    <string name="nav_caliper">Schieblehre</string>
+    <string name="nav_roi">ROI Lab</string>
+    <string name="nav_binder">Sammelordner</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="shortcut_caliper_short">Schieblehre</string>
+    <string name="shortcut_caliper_long">4-Achsen Zentrier-Schieblehre öffnen</string>
+    <string name="shortcut_roi_short">ROI Lab</string>
+    <string name="shortcut_roi_long">Grading ROI-Rechner öffnen</string>
+    <string name="shortcut_binder_short">Sammelordner</string>
+    <string name="shortcut_binder_long">Einreichungs-Ordner öffnen</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_title">SlabGauge Warteschlange</string>
+    <string name="widget_subtitle">Einreichungen &amp; Ordner</string>
+    <string name="widget_queued_count">%1$d in Warteschlange</string>
+    <string name="widget_gem_count">%1$d Gem-10</string>
+    <string name="widget_declared_total">Deklariert: %1$s</string>
+    <string name="widget_open_caliper">Karte messen</string>
+    <string name="widget_empty_hint">Noch keine Karten gespeichert</string>
+
+    <!-- Caliper Lab Screen -->
+    <string name="caliper_title">4-Achsen Laser-Schieblehre</string>
+    <string name="caliper_subtitle" formatted="false">Äußere (Blau) &amp; innere (Rot) Linien verschieben oder um 0,1% anpassen</string>
+    <string name="caliper_btn_photo">Foto</string>
+    <string name="caliper_btn_camera">Kamera</string>
+    <string name="caliper_btn_reset">Zurücksetzen</string>
+    <string name="caliper_btn_save">In Ordner speichern</string>
+    <string name="caliper_btn_ai_triage">KI-Parallel &amp; Ecken-Analyse</string>
+    <string name="caliper_ratio_lr">L/R %1$.1f : %2$.1f</string>
+    <string name="caliper_ratio_tb">O/U %1$.1f : %2$.1f</string>
+    <string name="caliper_worst_axis">Schlechteste %1$.1f/%2$.1f</string>
+    <string name="caliper_tilt_label">Neigungskorrektur: %1$+.1f°</string>
+    <string name="caliper_loupe_label">4-Ecken Makro-Lupe</string>
+    <string name="caliper_guide_selector">Aktive Führung</string>
+    <string name="guide_outer_left">Außen L</string>
+    <string name="guide_outer_right">Außen R</string>
+    <string name="guide_outer_top">Außen O</string>
+    <string name="guide_outer_bottom">Außen U</string>
+    <string name="guide_inner_left">Innen L</string>
+    <string name="guide_inner_right">Innen R</string>
+    <string name="guide_inner_top">Innen O</string>
+    <string name="guide_inner_bottom">Innen U</string>
+    <string name="nudge_left">Nach links</string>
+    <string name="nudge_right">Nach rechts</string>
+    <string name="nudge_up">Nach oben</string>
+    <string name="nudge_down">Nach unten</string>
+    <string name="preset_centered">50/50 Ref</string>
+    <string name="preset_borderline">56/44 Shift</string>
+    <string name="preset_offcenter">64/36 OC</string>
+
+    <!-- Grading Tolerances & Defect Rubric -->
+    <string name="grade_ceiling_header">Hersteller-Zentrierung &amp; Defekt-Limit</string>
+    <string name="projected_grade_label">Projizierte Note</string>
+    <string name="corner_rubric_header">4-Ecken &amp; Oberflächen-Rubrik</string>
+    <string name="corner_tl">Ecke O-L</string>
+    <string name="corner_tr">Ecke O-R</string>
+    <string name="corner_bl">Ecke U-L</string>
+    <string name="corner_br">Ecke U-R</string>
+    <string name="surface_wear_label">Oberfläche / Drucklinien</string>
+    <string name="edge_wear_label">Kanten-Silberung</string>
+    <string name="severity_sharp">Scharf (10)</string>
+    <string name="severity_micro">Mikro (9.5)</string>
+    <string name="severity_nick">Aufhellung (9)</string>
+    <string name="severity_ding">Bestoßen (8)</string>
+    <string name="rubric_flag_ok">Saubere Kanten und Ecken unterstützen Gem-Mint.</string>
+    <string name="rubric_flag_centering">Zentrierung übersteigt 55/45 — Gem-10 Obergrenze erreicht.</string>
+    <string name="rubric_flag_defect">Ecken- oder Oberflächenverschleiß limitiert die Gesamtnote.</string>
+
+    <!-- Save Card Sheet -->
+    <string name="save_sheet_title">Karte im Einreichungs-Ordner protokollieren</string>
+    <string name="field_card_name">Kartenname &amp; Spieler / Charakter</string>
+    <string name="field_set_parallel">Set / Jahr / Parallel</string>
+    <string name="field_binder_name">Ordnername</string>
+    <string name="field_target_company">Ziel-Grading-Agentur</string>
+    <string name="field_declared_value">Deklarierter Slab-Wert ($)</string>
+    <string name="field_queue_for_submission">Für nächste Einreichung vormerken</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Karte speichern</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_confirm">Bestätigen</string>
+    <string name="error_card_name_required">Bitte geben Sie einen Kartenamen ein.</string>
+    <string name="toast_card_saved">Im Ordner-Register gespeichert</string>
+
+    <!-- Grading ROI Lab Screen -->
+    <string name="roi_title">Grading ROI Lab</string>
+    <string name="roi_subtitle">Berechnen Sie den Break-Even-Slab-Wert und den erwarteten Gewinn</string>
+    <string name="roi_raw_cost">Rohkaufpreis ($)</string>
+    <string name="roi_grading_fee">Grading-Gebühr ($)</string>
+    <string name="roi_shipping_fee">Versand &amp; Versicherung ($)</string>
+    <string name="roi_raw_market">Aktueller Rohwert ($)</string>
+    <string name="roi_target_slab">Ziel-Slab-Wert ($)</string>
+    <string name="roi_fallthrough_slab">Wert bei Minderleistung ($)</string>
+    <string name="roi_success_prob">Gem-Trefferchance: %1$d%%</string>
+    <string name="roi_sync_from_caliper">Schieblehren-Note %1$.1f verwenden</string>
+    <string name="roi_verdict_submit">EINREICHEN — Positiver EV</string>
+    <string name="roi_verdict_borderline">GRENZWERTIG — Geringe Marge</string>
+    <string name="roi_verdict_hold">ROH BEHALTEN — Negativer Ertrag</string>
+    <string name="roi_total_basis">Gesamtkosten</string>
+    <string name="roi_expected_value">Erwarteter Slab-Wert</string>
+    <string name="roi_net_profit">Erwarteter Nettogewinn</string>
+    <string name="roi_breakeven_target">Break-Even-Slab-Wert</string>
+    <string name="roi_btn_save_log">ROI-Szenario speichern</string>
+    <string name="roi_recent_logs">Gespeicherte ROI-Szenarien</string>
+    <string name="roi_empty_logs">Noch keine ROI-Szenarien gespeichert. Kosten anpassen und Speichern.</string>
+
+    <!-- Submission Binder Ledger Screen -->
+    <string name="binder_title">Einreichungs-Ordner</string>
+    <string name="binder_search_hint">Karte, Set oder Ordner suchen…</string>
+    <string name="binder_filter_all">Alle</string>
+    <string name="binder_filter_queued">In Warteschlange</string>
+    <string name="binder_filter_gem">Gem 10</string>
+    <string name="binder_export_csv">CSV exportieren</string>
+    <string name="binder_export_pdf">Einreichungs-PDF (Pro)</string>
+    <string name="binder_import_csv">CSV importieren</string>
+    <string name="binder_cloud_sync">Cloud-Sync (Pro)</string>
+    <string name="binder_empty_title">Ihr Einreichungs-Ordner ist leer</string>
+    <string name="binder_empty_body">Messen Sie eine Karte mit dem Laserkaliber, um Zentrierung, Eckennoten und ROI zu protokollieren.</string>
+    <string name="binder_empty_cta">Schieblehre öffnen</string>
+    <string name="binder_delete_title">Eintrag löschen?</string>
+    <string name="binder_delete_body">%1$s aus dem lokalen Ordner entfernen?</string>
+    <string name="binder_summary_cards">%1$d Karten</string>
+    <string name="binder_summary_queued">%1$d in Warteschlange</string>
+    <string name="binder_summary_value">Wert %1$s</string>
+    <string name="binder_toggle_queue">In Warteschlange</string>
+    <string name="binder_analytics_title">Ordner ROI &amp; Trefferquoten-Analyse</string>
+
+    <!-- AI Parallel & Corner Triage -->
+    <string name="ai_sheet_title">Gemini 2.5 Flash Karten- &amp; Defekt-Analyse</string>
+    <string name="ai_notes_hint">Optionale Notizen (Set-Nummer, Holo-Muster, Kantensilberung)…</string>
+    <string name="ai_btn_run">Parallel- &amp; Defekt-Analyse starten</string>
+    <string name="ai_loading">Analysiere parallele Edition &amp; Eckentoleranzen…</string>
+    <string name="ai_result_edition">Erkannte Edition / Parallel</string>
+    <string name="ai_result_risks">Kanten- &amp; Oberflächen-Prüfung</string>
+    <string name="ai_result_recommendation">Einreichungs-Empfehlung</string>
+    <string name="ai_offline_badge">Offline / Vorschau Heuristik-Modus</string>
+    <string name="ai_live_badge">Live Gemini 2.5 Flash</string>
+
+    <!-- Paywall & Billing -->
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">KOSTENLOS</string>
+    <string name="paywall_title">SlabGauge Pro freischalten</string>
+    <string name="paywall_subtitle">Entwickelt für ernsthafte Einreicher &amp; Massen-Gradings</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash Parallel-ID &amp; Ecken-Analyse</string>
+    <string name="paywall_feat_pdf">PSA / BGS / CGC Einreichungs-Manifest PDF-Export</string>
+    <string name="paywall_feat_sync">Multi-Device Cloud Firestore Ordner-Sync</string>
+    <string name="paywall_feat_analytics">Multi-Ordner ROI-Analyse &amp; Trefferquoten-Tracker</string>
+    <string name="plan_yearly_title">Jahres-Pro</string>
+    <string name="plan_yearly_price">29.99 $ / Jahr</string>
+    <string name="plan_yearly_badge">BESTER WERT</string>
+    <string name="plan_monthly_title">Monats-Pro</string>
+    <string name="plan_monthly_price">4.99 $ / Monat</string>
+    <string name="plan_lifetime_title">Lebenslange Freischaltung</string>
+    <string name="plan_lifetime_price">49.99 $ einmalig</string>
+    <string name="paywall_cta_subscribe">Mit %1$s fortfahren</string>
+    <string name="paywall_restore">Käufe wiederherstellen</string>
+    <string name="paywall_pending">Kauf wartet auf Bestätigung…</string>
+    <string name="paywall_unlocked">SlabGauge Pro ist auf diesem Gerät aktiv.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Einstellungen &amp; Cloud-Sync</string>
+    <string name="settings_section_account">Google-Konto &amp; Cloud-Sync</string>
+    <string name="settings_signed_out">Nur lokaler Modus. Optional anmelden, um Pro-Ordner zu synchronisieren.</string>
+    <string name="settings_signed_in">Angemeldet als %1$s</string>
+    <string name="settings_btn_signin">Mit Google anmelden</string>
+    <string name="settings_btn_signout">Abmelden</string>
+    <string name="settings_btn_sync_now">Ordner mit Cloud synchronisieren</string>
+    <string name="settings_section_appearance">Erscheinungsbild &amp; Kalibrierung</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_sub">UI mit Hintergrund-Palette statt Swiss Cobalt abstimmen</string>
+    <string name="settings_default_grader">Standard-Grading-Standard</string>
+    <string name="settings_section_pro">SlabGauge Pro &amp; Abrechnung</string>
+    <string name="settings_upgrade_cta">Pro-Pläne anzeigen</string>
+    <string name="settings_debug_pro_preview">Debug / QA Pro-Vorschau</string>
+    <string name="settings_debug_pro_preview_sub">Pro-Funktionen lokal für Offline-QA-Prüfung aktivieren</string>
+    <string name="settings_section_legal">Datenschutz &amp; Daten</string>
+    <string name="settings_privacy_policy">Datenschutzerklärung</string>
+    <string name="settings_version">Version %1$s (%2$d)</string>
+
+    <!-- Camera & Permissions -->
+    <string name="camera_permission_needed">Kamerazugriff wird benötigt, um eine Karte live zu erfassen. Sie können auch aus der Galerie importieren.</string>
+    <string name="camera_grant_permission">Kamerazugriff gewähren</string>
+    <string name="camera_capture_btn">Kartenrahmen erfassen</string>
+    <string name="camera_close_btn">Kamera schließen</string>
+    <string name="generic_error_retry">Wiederholen</string>
+</resources>

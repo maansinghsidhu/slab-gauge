@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabGauge</string>
+    <string name="app_tagline">4-Axis Card Centering &amp; Grading ROI Lab</string>
+
+    <!-- Navigation & Shortcuts -->
+    <string name="nav_caliper">Caliper</string>
+    <string name="nav_roi">ROI Lab</string>
+    <string name="nav_binder">Binder</string>
+    <string name="nav_settings">Settings</string>
+    <string name="shortcut_caliper_short">Caliper</string>
+    <string name="shortcut_caliper_long">Open 4-Axis Centering Caliper</string>
+    <string name="shortcut_roi_short">ROI Lab</string>
+    <string name="shortcut_roi_long">Open Grading ROI Calculator</string>
+    <string name="shortcut_binder_short">Binder</string>
+    <string name="shortcut_binder_long">Open Submission Binder Ledger</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_title">SlabGauge Queue</string>
+    <string name="widget_subtitle">Submission Queue &amp; Binder</string>
+    <string name="widget_queued_count">%1$d queued</string>
+    <string name="widget_gem_count">%1$d Gem-10</string>
+    <string name="widget_declared_total">Declared: %1$s</string>
+    <string name="widget_open_caliper">Measure Card</string>
+    <string name="widget_empty_hint">No cards saved yet</string>
+
+    <!-- Caliper Lab Screen -->
+    <string name="caliper_title">4-Axis Laser Caliper</string>
+    <string name="caliper_subtitle" formatted="false">Drag outer (blue) and inner (red) guides or nudge 0.1%</string>
+    <string name="caliper_btn_photo">Photo</string>
+    <string name="caliper_btn_camera">Camera</string>
+    <string name="caliper_btn_reset">Reset</string>
+    <string name="caliper_btn_save">Save to Binder</string>
+    <string name="caliper_btn_ai_triage">AI Parallel &amp; Corner ID</string>
+    <string name="caliper_ratio_lr">L/R %1$.1f : %2$.1f</string>
+    <string name="caliper_ratio_tb">T/B %1$.1f : %2$.1f</string>
+    <string name="caliper_worst_axis">Worst %1$.1f/%2$.1f</string>
+    <string name="caliper_tilt_label">Tilt Correction: %1$+.1f°</string>
+    <string name="caliper_loupe_label">4-Corner Macro Loupe</string>
+    <string name="caliper_guide_selector">Active Guide</string>
+    <string name="guide_outer_left">Outer L</string>
+    <string name="guide_outer_right">Outer R</string>
+    <string name="guide_outer_top">Outer T</string>
+    <string name="guide_outer_bottom">Outer B</string>
+    <string name="guide_inner_left">Inner L</string>
+    <string name="guide_inner_right">Inner R</string>
+    <string name="guide_inner_top">Inner T</string>
+    <string name="guide_inner_bottom">Inner B</string>
+    <string name="nudge_left">Nudge Left</string>
+    <string name="nudge_right">Nudge Right</string>
+    <string name="nudge_up">Nudge Up</string>
+    <string name="nudge_down">Nudge Down</string>
+    <string name="preset_centered">50/50 Ref</string>
+    <string name="preset_borderline">56/44 Shift</string>
+    <string name="preset_offcenter">64/36 OC</string>
+
+    <!-- Grading Tolerances & Defect Rubric -->
+    <string name="grade_ceiling_header">Company Centering &amp; Defect Ceiling</string>
+    <string name="projected_grade_label">Projected Grade</string>
+    <string name="corner_rubric_header">4-Corner &amp; Surface Rubric</string>
+    <string name="corner_tl">TL Corner</string>
+    <string name="corner_tr">TR Corner</string>
+    <string name="corner_bl">BL Corner</string>
+    <string name="corner_br">BR Corner</string>
+    <string name="surface_wear_label">Surface / Print Lines</string>
+    <string name="edge_wear_label">Edge Silvering</string>
+    <string name="severity_sharp">Sharp (10)</string>
+    <string name="severity_micro">Micro (9.5)</string>
+    <string name="severity_nick">Whitening (9)</string>
+    <string name="severity_ding">Ding (8)</string>
+    <string name="rubric_flag_ok">Clean edges and corners support Gem-Mint contention.</string>
+    <string name="rubric_flag_centering">Centering exceeds 55/45 — Gem-10 ceiling capped.</string>
+    <string name="rubric_flag_defect">Corner or surface wear caps overall grade ceiling.</string>
+
+    <!-- Save Card Sheet -->
+    <string name="save_sheet_title">Log Card to Submission Binder</string>
+    <string name="field_card_name">Card Name &amp; Player / Character</string>
+    <string name="field_set_parallel">Set / Year / Parallel</string>
+    <string name="field_binder_name">Binder Name</string>
+    <string name="field_target_company">Target Grader</string>
+    <string name="field_declared_value">Declared Slab Value ($)</string>
+    <string name="field_queue_for_submission">Queue for Next Submission</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save Card</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="error_card_name_required">Enter a card name before saving.</string>
+    <string name="toast_card_saved">Saved to binder ledger</string>
+
+    <!-- ROI Lab Screen -->
+    <string name="roi_title">Grading ROI Lab</string>
+    <string name="roi_subtitle">Calculate breakeven slab value and expected grading profit</string>
+    <string name="roi_raw_cost">Raw Cost ($)</string>
+    <string name="roi_grading_fee">Grading Fee ($)</string>
+    <string name="roi_shipping_fee">Shipping &amp; Insurance ($)</string>
+    <string name="roi_raw_market">Current Raw Market ($)</string>
+    <string name="roi_target_slab">Target Slab Value ($)</string>
+    <string name="roi_fallthrough_slab">Miss-Grade Value ($)</string>
+    <string name="roi_success_prob">Gem Hit Probability: %1$d%%</string>
+    <string name="roi_sync_from_caliper">Use Caliper %1$.1f Grade</string>
+    <string name="roi_verdict_submit">SUBMIT — Positive EV</string>
+    <string name="roi_verdict_borderline">BORDERLINE — Narrow Margin</string>
+    <string name="roi_verdict_hold">HOLD RAW — Negative Lift</string>
+    <string name="roi_total_basis">All-In Basis</string>
+    <string name="roi_expected_value">Expected Slab Value</string>
+    <string name="roi_net_profit">Expected Net Profit</string>
+    <string name="roi_breakeven_target">Breakeven Slab Value</string>
+    <string name="roi_btn_save_log">Save ROI Scenario</string>
+    <string name="roi_recent_logs">Saved ROI Scenarios</string>
+    <string name="roi_empty_logs">No ROI scenarios saved yet. Tune cost inputs and tap Save.</string>
+
+    <!-- Binder Ledger Screen -->
+    <string name="binder_title">Submission Binder</string>
+    <string name="binder_search_hint">Search card, set, or binder…</string>
+    <string name="binder_filter_all">All</string>
+    <string name="binder_filter_queued">Queued</string>
+    <string name="binder_filter_gem">Gem 10</string>
+    <string name="binder_export_csv">Export CSV</string>
+    <string name="binder_export_pdf">Submission PDF (Pro)</string>
+    <string name="binder_import_csv">Import CSV</string>
+    <string name="binder_cloud_sync">Cloud Sync (Pro)</string>
+    <string name="binder_empty_title">Your Submission Binder is Empty</string>
+    <string name="binder_empty_body">Measure a card on the 4-Axis Laser Caliper to log centering ratios, corner grades, and submission ROI.</string>
+    <string name="binder_empty_cta">Open Caliper</string>
+    <string name="binder_delete_title">Delete Card Entry?</string>
+    <string name="binder_delete_body">Remove %1$s from your local binder ledger?</string>
+    <string name="binder_summary_cards">%1$d cards</string>
+    <string name="binder_summary_queued">%1$d queued</string>
+    <string name="binder_summary_value">Value %1$s</string>
+    <string name="binder_toggle_queue">Queued</string>
+    <string name="binder_analytics_title">Binder ROI &amp; Hit-Rate Analytics</string>
+
+    <!-- AI Parallel & Corner Triage -->
+    <string name="ai_sheet_title">Gemini 2.5 Flash Card &amp; Defect Triage</string>
+    <string name="ai_notes_hint">Optional card notes (set number, holo pattern, edge silvering)…</string>
+    <string name="ai_btn_run">Run Parallel &amp; Defect Triage</string>
+    <string name="ai_loading">Analyzing parallel edition &amp; corner tolerances…</string>
+    <string name="ai_result_edition">Detected Edition / Parallel</string>
+    <string name="ai_result_risks">Edge &amp; Surface Pre-Screen</string>
+    <string name="ai_result_recommendation">Submission Recommendation</string>
+    <string name="ai_offline_badge">Offline / Preview Heuristic Mode</string>
+    <string name="ai_live_badge">Live Gemini 2.5 Flash</string>
+
+    <!-- Paywall & Billing -->
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">FREE</string>
+    <string name="paywall_title">Unlock SlabGauge Pro</string>
+    <string name="paywall_subtitle">Built for serious submitters &amp; multi-binder grading runs</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash Parallel ID &amp; Corner-Whitening Triage</string>
+    <string name="paywall_feat_pdf">PSA / BGS / CGC Submission Manifest PDF Export</string>
+    <string name="paywall_feat_sync">Multi-Device Cloud Firestore Binder &amp; Batch Sync</string>
+    <string name="paywall_feat_analytics">Multi-Binder ROI Analytics &amp; Hit-Rate Tracker</string>
+    <string name="plan_yearly_title">Annual Pro</string>
+    <string name="plan_yearly_price">$29.99 / year</string>
+    <string name="plan_yearly_badge">BEST VALUE</string>
+    <string name="plan_monthly_title">Monthly Pro</string>
+    <string name="plan_monthly_price">$4.99 / month</string>
+    <string name="plan_lifetime_title">Lifetime Unlock</string>
+    <string name="plan_lifetime_price">$49.99 one-time</string>
+    <string name="paywall_cta_subscribe">Continue with %1$s</string>
+    <string name="paywall_restore">Restore Purchases</string>
+    <string name="paywall_pending">Purchase pending store confirmation…</string>
+    <string name="paywall_unlocked">SlabGauge Pro is active on this device.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings &amp; Cloud Sync</string>
+    <string name="settings_section_account">Google Account &amp; Cloud Sync</string>
+    <string name="settings_signed_out">Local-only mode. Sign in optionally to sync Pro binders across devices.</string>
+    <string name="settings_signed_in">Signed in as %1$s</string>
+    <string name="settings_btn_signin">Sign in with Google</string>
+    <string name="settings_btn_signout">Sign Out</string>
+    <string name="settings_btn_sync_now">Sync Binder to Cloud</string>
+    <string name="settings_section_appearance">Appearance &amp; Calibration</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_sub">Blend UI with wallpaper palette instead of Swiss Cobalt</string>
+    <string name="settings_default_grader">Default Grading Standard</string>
+    <string name="settings_section_pro">SlabGauge Pro &amp; Billing</string>
+    <string name="settings_upgrade_cta">View Pro Plans</string>
+    <string name="settings_debug_pro_preview">Debug / QA Pro Preview</string>
+    <string name="settings_debug_pro_preview_sub">Toggle Pro features locally for offline QA verification</string>
+    <string name="settings_section_legal">Privacy &amp; Data</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_version">Version %1$s (%2$d)</string>
+
+    <!-- Camera & Permissions -->
+    <string name="camera_permission_needed">Camera permission is needed to frame a card live. You can also import from Photo Picker.</string>
+    <string name="camera_grant_permission">Grant Camera Access</string>
+    <string name="camera_capture_btn">Capture Card Frame</string>
+    <string name="camera_close_btn">Close Camera</string>
+    <string name="generic_error_retry">Retry</string>
+</resources>

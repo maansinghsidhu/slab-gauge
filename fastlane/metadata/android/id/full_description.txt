@@ -1,0 +1,10 @@
+Ukur penyelarasan kartu trading dan olahraga dengan presisi sub-piksel sebelum Anda menghabiskan $20 hingga $75 untuk biaya grading.
+
+SlabGauge menggabungkan caliper batas laser 4-axis, rubrik cacat sudut dan permukaan, kalkulator titik impas ROI grading, dan buku besar binder submission offline dalam satu aplikasi Swiss-utility yang tajam.
+
+Fitur Utama:
+- Kanvas Penyelarasan Laser 4-Axis: Sejajarkan tepi luar kartu dan batas cetak secara mandiri.
+- Plafon Grader & Rubrik Cacat: Nilai 4 sudut dan keausan permukaan terhadap standar PSA, BGS, CGC, dan SGC.
+- Lab ROI Grading: Hitung laba bersih dan titik impas slab berdasarkan biaya raw dan probabilitas gem.
+- Binder Submission Offline: Lacak binder grading Anda secara lokal.
+- SlabGauge Pro: Buka ID Paralel & Triase Cacat Gemini 2.5 Flash, ekspor PDF manifest PSA/BGS/CGC, dan sinkronisasi Firestore!

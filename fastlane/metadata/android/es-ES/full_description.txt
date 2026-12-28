@@ -1,0 +1,14 @@
+SlabGauge combina un calibrador láser de centrado de 4 ejes, una rúbrica de defectos en esquinas y superficie, una calculadora de equilibrio de ROI de graduación y un álbum de envíos sin conexión en un espacio de trabajo limpio al estilo suizo.
+
+HERRAMIENTAS GRATUITAS OFFLINE (SIN ANUNCIOS, SIN REGISTRO):
+• Lienzo de centrado láser de 4 ejes: Arrastra guías exteriores e interiores o ajusta en incrementos del 0.1% con respuesta háptica.
+• Insignias de tolerancia multi-compañía: Verifica ratios I/D y S/I frente a estándares PSA 10, BGS 9.5/10, CGC 10 y SGC 10.
+• Corrección de inclinación y lupa macro de 4 esquinas: Inspecciona esquinas desde capturas de CameraX, selector de fotos o imágenes compartidas.
+• Calculadora de ROI de graduación: Evalúa costo bruto, tarifa, envío, probabilidad de éxito y valor de fallo antes de gastar en tasas.
+• Registro de álbum local y widget: Haz seguimiento de cartas en cola, totales declarados e importa/exporta CSV sin conexión.
+
+SLABGAUGE PRO (ACTUALIZACIÓN OPCIONAL):
+• Triaje de paralelas y esquinas con Gemini 2.5 Flash: Identifica variantes holo/prizm y detecta desgaste en bordes.
+• Manifiesto PDF de envío: Exporta manifiestos PSA/BGS/CGC formateados con ratios de centrado y valores declarados.
+• Sincronización cloud Firestore multidispositivo: Inicio de sesión con Google opcional.
+• Analítica de tasa de éxito multialbum: Rastrea conversiones a Gem-10.

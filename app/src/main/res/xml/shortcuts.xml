@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_caliper"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_crop"
+        android:shortcutShortLabel="@string/shortcut_caliper_short"
+        android:shortcutLongLabel="@string/shortcut_caliper_long">
+        <intent
+            android:action="com.northfield.slabgauge.ACTION_OPEN_CALIPER"
+            android:targetPackage="com.northfield.slabgauge"
+            android:targetClass="com.northfield.slabgauge.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="roi_lab"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:shortcutShortLabel="@string/shortcut_roi_short"
+        android:shortcutLongLabel="@string/shortcut_roi_long">
+        <intent
+            android:action="com.northfield.slabgauge.ACTION_OPEN_ROI"
+            android:targetPackage="com.northfield.slabgauge"
+            android:targetClass="com.northfield.slabgauge.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="submission_binder"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:shortcutShortLabel="@string/shortcut_binder_short"
+        android:shortcutLongLabel="@string/shortcut_binder_long">
+        <intent
+            android:action="com.northfield.slabgauge.ACTION_OPEN_BINDER"
+            android:targetPackage="com.northfield.slabgauge"
+            android:targetClass="com.northfield.slabgauge.MainActivity" />
+    </shortcut>
+</shortcuts>

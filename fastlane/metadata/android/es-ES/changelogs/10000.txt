@@ -1,0 +1,1 @@
+Versión inicial de SlabGauge: calibrador láser de centrado de 4 ejes, insignias de tolerancia PSA/BGS/CGC/SGC, lupa macro de 4 esquinas, calculadora de ROI de graduación, álbum offline, widget Glance y herramientas de triaje IA y manifiesto PDF SlabGauge Pro.

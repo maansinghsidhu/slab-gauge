@@ -1,0 +1,1 @@
+Paquímetro de 4 eixos subpixel, gradadora PSA/BGS/CGC e cálculo de ROI.

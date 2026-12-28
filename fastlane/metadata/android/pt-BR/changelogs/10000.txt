@@ -1,0 +1,1 @@
+Versão inicial do SlabGauge: paquímetro laser de 4 eixos, selos de tolerância PSA/BGS/CGC/SGC, lupa macro de 4 cantos, calculadora de ROI de grading, fichário offline, widget Glance e ferramentas de triagem IA e manifesto PDF SlabGauge Pro.
