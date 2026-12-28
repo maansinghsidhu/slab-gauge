@@ -225,10 +225,10 @@ fun CaliperScreen(
                 }
 
                 // Sub-pixel Nudge D-Pad + Presets
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         val leftDesc = stringResource(R.string.nudge_left)

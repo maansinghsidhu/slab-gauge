@@ -2,6 +2,8 @@ package com.northfield.slabgauge.ui.components
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -53,6 +55,7 @@ import com.northfield.slabgauge.R
 import com.northfield.slabgauge.domain.model.CaliperBounds
 import com.northfield.slabgauge.domain.model.CaliperGuide
 import com.northfield.slabgauge.domain.model.CenteringMetrics
+import java.io.ByteArrayInputStream
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -175,8 +178,8 @@ fun LaserCenteringCanvas(
                     if (loadedBitmap != null) {
                         drawImage(
                             image = loadedBitmap!!,
-                            dstOffset = IntOffset(cardL.roundToInt(), cardT.roundToInt()),
-                            dstSize = IntSize(cardW.roundToInt(), cardH.roundToInt()),
+                            dstOffset = IntOffset.Zero,
+                            dstSize = IntSize(w.roundToInt(), h.roundToInt()),
                         )
                     } else {
                         drawRoundRect(
@@ -465,6 +468,24 @@ private fun loadImageBitmap(
         val sample = if (maxDim > 1280) maxDim / 1280 else 1
         val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample.coerceAtLeast(1) }
         val bmp: Bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts) ?: return null
-        bmp.asImageBitmap()
+        val orientation = runCatching {
+            ExifInterface(ByteArrayInputStream(bytes)).getAttributeInt(
+                ExifInterface.TAG_ORIENTATION,
+                ExifInterface.ORIENTATION_NORMAL,
+            )
+        }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
+        val rotationDegrees = when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+            ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+            ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+            else -> 0f
+        }
+        val finalBitmap = if (rotationDegrees != 0f) {
+            val matrix = Matrix().apply { postRotate(rotationDegrees) }
+            Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, matrix, true)
+        } else {
+            bmp
+        }
+        finalBitmap.asImageBitmap()
     }.getOrNull()
 }

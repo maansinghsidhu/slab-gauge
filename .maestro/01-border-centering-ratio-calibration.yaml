@@ -1,0 +1,30 @@
+appId: com.northfield.slabgauge
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "caliper_canvas"
+- assertVisible:
+    id: "badge_lr_ratio"
+- assertVisible:
+    id: "badge_tb_ratio"
+- tapOn:
+    id: "chip_guide_outer_left"
+- tapOn:
+    id: "btn_nudge_left"
+- tapOn:
+    id: "btn_nudge_right"
+- swipe:
+    start: 50%, 75%
+    end: 50%, 45%
+- tapOn:
+    id: "btn_preset_offcenter"
+- swipe:
+    start: 50%, 78%
+    end: 50%, 22%
+- scrollUntilVisible:
+    element:
+      id: "verdict_psa"
+    direction: DOWN
+- assertVisible: "PSA 8 NM-MT"
+- takeScreenshot: "01-caliper-centering"

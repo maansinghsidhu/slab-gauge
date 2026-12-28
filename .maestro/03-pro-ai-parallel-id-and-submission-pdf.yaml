@@ -1,0 +1,61 @@
+appId: com.northfield.slabgauge
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_settings"
+- assertVisible:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "nav_caliper"
+- assertVisible:
+    id: "caliper_canvas"
+- swipe:
+    start: 50%, 78%
+    end: 50%, 24%
+- swipe:
+    start: 50%, 78%
+    end: 50%, 24%
+- assertVisible:
+    id: "btn_ai_triage"
+- tapOn:
+    id: "btn_ai_triage"
+- assertVisible:
+    id: "input_ai_notes"
+- tapOn:
+    id: "input_ai_notes"
+- inputText: "Base Set Unlimited Holo 4/102"
+- hideKeyboard
+- tapOn:
+    id: "btn_run_ai_analysis"
+- extendedWaitUntil:
+    visible:
+      id: "ai_result_card"
+    timeout: 15000
+- assertVisible: "Detected Edition / Parallel"
+- back
+- assertVisible:
+    id: "btn_open_save_sheet"
+- tapOn:
+    id: "btn_open_save_sheet"
+- tapOn:
+    id: "input_save_card_name"
+- inputText: "Umbreon VMAX Alt"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_confirm"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_confirm"
+- tapOn:
+    id: "nav_binder"
+- assertVisible:
+    id: "btn_export_pdf"
+- assertVisible: "Binder ROI & Hit-Rate Analytics"
+- takeScreenshot: "03-pro-ai-and-pdf"
+- tapOn:
+    id: "btn_export_pdf"
+- back
