@@ -1,14 +1,17 @@
 appId: com.northfield.slabgauge
 ---
 - launchApp:
-    clearState: false
+    clearState: true
+- assertVisible:
+    id: "caliper_canvas"
 - swipe:
     start: 50%, 78%
-    end: 50%, 20%
-- scrollUntilVisible:
-    element:
-      id: "btn_open_save_sheet"
-    direction: DOWN
+    end: 50%, 24%
+- swipe:
+    start: 50%, 78%
+    end: 50%, 24%
+- assertVisible:
+    id: "btn_open_save_sheet"
 - tapOn:
     id: "btn_open_save_sheet"
 - assertVisible:
