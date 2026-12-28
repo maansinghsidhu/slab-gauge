@@ -38,7 +38,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -63,13 +63,13 @@ fun SaveCardBottomSheet(
     onDismiss: () -> Unit,
     onSave: (String, String, String, GradingCompany, Double, Boolean) -> Unit,
 ) {
-    var cardName by remember { mutableStateOf("") }
-    var setAndParallel by remember { mutableStateOf("") }
-    var binderName by remember { mutableStateOf("Main Binder") }
-    var targetCompany by remember { mutableStateOf(defaultCompany) }
-    var declaredValue by remember { mutableStateOf("150") }
-    var queued by remember { mutableStateOf(true) }
-    var showNameError by remember { mutableStateOf(false) }
+    var cardName by rememberSaveable { mutableStateOf("") }
+    var setAndParallel by rememberSaveable { mutableStateOf("") }
+    var binderName by rememberSaveable { mutableStateOf("Main Binder") }
+    var targetCompany by rememberSaveable { mutableStateOf(defaultCompany) }
+    var declaredValue by rememberSaveable { mutableStateOf("150") }
+    var queued by rememberSaveable { mutableStateOf(true) }
+    var showNameError by rememberSaveable { mutableStateOf(false) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -159,6 +159,7 @@ fun SaveCardBottomSheet(
                 Text(
                     text = stringResource(R.string.field_queue_for_submission),
                     style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 Switch(
                     checked = queued,
@@ -216,7 +217,7 @@ fun AiParallelTriageSheet(
     onRunAnalysis: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var notes by remember { mutableStateOf("") }
+    var notes by rememberSaveable { mutableStateOf("") }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -264,6 +265,14 @@ fun AiParallelTriageSheet(
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     Text(stringResource(R.string.ai_loading))
                 }
+            }
+
+            aiState.errorMessage?.takeIf { it.isNotBlank() }?.let { err ->
+                Text(
+                    text = err,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
             }
 
             aiState.result?.let { result ->
@@ -323,7 +332,7 @@ fun ProPaywallSheet(
     onRestorePurchases: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var selectedPlan by remember { mutableStateOf(ProPlanProduct.YEARLY) }
+    var selectedPlan by rememberSaveable { mutableStateOf(ProPlanProduct.YEARLY) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -380,6 +389,13 @@ fun ProPaywallSheet(
                     color = MaterialTheme.colorScheme.tertiary,
                 )
             }
+            entitlement.statusMessage?.takeIf { it.isNotBlank() }?.let { status ->
+                Text(
+                    text = status,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
 
             entitlement.offers.forEach { offer ->
                 val isSelected = selectedPlan == offer.plan
@@ -387,6 +403,11 @@ fun ProPaywallSheet(
                     ProPlanProduct.YEARLY -> R.string.plan_yearly_title
                     ProPlanProduct.MONTHLY -> R.string.plan_monthly_title
                     ProPlanProduct.LIFETIME -> R.string.plan_lifetime_title
+                }
+                val cadenceRes = when (offer.plan) {
+                    ProPlanProduct.YEARLY -> R.string.plan_yearly_price
+                    ProPlanProduct.MONTHLY -> R.string.plan_monthly_price
+                    ProPlanProduct.LIFETIME -> R.string.plan_lifetime_price
                 }
                 Card(
                     onClick = { selectedPlan = offer.plan },
@@ -416,22 +437,45 @@ fun ProPaywallSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column {
+                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                             Text(
                                 text = stringResource(titleRes),
                                 style = MaterialTheme.typography.titleSmall,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                            )
+                            Text(
+                                text = stringResource(cadenceRes),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
                             )
                             if (offer.plan == ProPlanProduct.YEARLY) {
                                 Text(
                                     text = stringResource(R.string.plan_yearly_badge),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = if (isSelected) {
+                                        MaterialTheme.colorScheme.onPrimaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.primary
+                                    },
                                 )
                             }
                         }
                         Text(
                             text = offer.formattedPrice,
                             style = MaterialTheme.typography.labelLarge,
+                            color = if (isSelected) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
                         )
                     }
                 }

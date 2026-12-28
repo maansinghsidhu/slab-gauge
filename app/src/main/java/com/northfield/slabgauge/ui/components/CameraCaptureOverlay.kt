@@ -20,14 +20,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -77,6 +78,15 @@ fun CameraCaptureOverlay(
         }
     }
 
+    var boundProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
+    var captureError by remember { mutableStateOf<String?>(null) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            runCatching { boundProvider?.unbindAll() }
+        }
+    }
+
     val imageCapture = remember {
         ImageCapture.Builder()
             .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
@@ -97,6 +107,7 @@ fun CameraCaptureOverlay(
                     cameraProviderFuture.addListener({
                         runCatching {
                             val provider = cameraProviderFuture.get()
+                            boundProvider = provider
                             val preview = Preview.Builder().build().also {
                                 it.surfaceProvider = previewView.surfaceProvider
                             }
@@ -107,6 +118,8 @@ fun CameraCaptureOverlay(
                                 preview,
                                 imageCapture,
                             )
+                        }.onFailure { err ->
+                            captureError = err.localizedMessage
                         }
                     }, ContextCompat.getMainExecutor(ctx))
                     previewView
@@ -144,22 +157,35 @@ fun CameraCaptureOverlay(
             }
         }
 
+        captureError?.let { msg ->
+            Text(
+                text = msg,
+                color = Color.White,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 48.dp, start = 20.dp, end = 20.dp)
+                    .background(Color.Black.copy(alpha = 0.72f), RoundedCornerShape(8.dp))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+        }
+
         Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .statusBarsPadding()
+                .navigationBarsPadding()
                 .padding(20.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            OutlinedButton(
+            FilledTonalButton(
                 onClick = onClose,
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 50.dp)
                     .testTag("btn_camera_close"),
             ) {
-                Text(stringResource(R.string.camera_close_btn), color = Color.White)
+                Text(stringResource(R.string.camera_close_btn))
             }
             if (hasPermission) {
                 Button(
@@ -180,7 +206,9 @@ fun CameraCaptureOverlay(
                                     onImageCaptured(contentUri.toString())
                                 }
 
-                                override fun onError(exception: ImageCaptureException) = Unit
+                                override fun onError(exception: ImageCaptureException) {
+                                    captureError = exception.localizedMessage
+                                }
                             },
                         )
                     },

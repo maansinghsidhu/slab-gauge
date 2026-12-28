@@ -217,12 +217,13 @@ fun RoiLabScreen(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.roi_success_prob, state.roiForm.hitProbabilityPct),
                         style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.weight(1f),
                     )
                     FilledTonalButton(
                         onClick = onSyncProbabilityFromCaliper,

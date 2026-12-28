@@ -1,0 +1,43 @@
+appId: com.northfield.slabgauge
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    id: "nav_settings"
+- assertVisible:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "nav_caliper"
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_triage"
+    direction: DOWN
+- tapOn:
+    id: "btn_ai_triage"
+- assertVisible:
+    id: "input_ai_notes"
+- tapOn:
+    id: "input_ai_notes"
+- inputText: "Base Set Unlimited Holo 4/102"
+- hideKeyboard
+- tapOn:
+    id: "btn_run_ai_analysis"
+- extendedWaitUntil:
+    visible:
+      id: "ai_result_card"
+    timeout: 15000
+- assertVisible: "Detected Edition / Parallel"
+- back
+- tapOn:
+    id: "nav_binder"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_pdf"
+    direction: DOWN
+- assertVisible: "Binder ROI & Hit-Rate Analytics"
+- takeScreenshot: "03-pro-ai-and-pdf"
+- tapOn:
+    id: "btn_export_pdf"
+- back

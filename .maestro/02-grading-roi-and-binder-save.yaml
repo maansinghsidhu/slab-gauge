@@ -1,0 +1,43 @@
+appId: com.northfield.slabgauge
+---
+- launchApp:
+    clearState: false
+- scrollUntilVisible:
+    element:
+      id: "btn_open_save_sheet"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_save_sheet"
+- assertVisible:
+    id: "input_save_card_name"
+- tapOn:
+    id: "input_save_card_name"
+- inputText: "Charizard Base Holo"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_confirm"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_confirm"
+- tapOn:
+    id: "nav_binder"
+- assertVisible: "Charizard Base Holo"
+- tapOn:
+    id: "filter_binder_queued"
+- assertVisible: "Charizard Base Holo"
+- tapOn:
+    id: "nav_roi"
+- assertVisible:
+    id: "roi_verdict_banner"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_roi_log"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_roi_log"
+- scrollUntilVisible:
+    element: "% Hit"
+    direction: DOWN
+- assertVisible: "Profit $"
+- takeScreenshot: "02-roi-and-binder"

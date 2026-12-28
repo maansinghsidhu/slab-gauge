@@ -88,11 +88,13 @@ fun SettingsScreen(
                     text = stringResource(R.string.settings_section_pro),
                     style = MaterialTheme.typography.titleMedium,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Button(
                         onClick = onOpenPaywall,
                         modifier = Modifier
-                            .weight(1f)
                             .heightIn(min = 48.dp)
                             .testTag("btn_open_paywall"),
                     ) {
@@ -160,7 +162,10 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     if (state.cloudAccount.userId.isNullOrBlank()) {
                         OutlinedButton(
                             onClick = onSignInGoogle,
@@ -284,7 +289,9 @@ fun SettingsScreen(
                             context.startActivity(intent)
                         }
                     },
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_privacy_policy"),
                 ) {
                     Icon(
                         Icons.AutoMirrored.Filled.OpenInNew,
