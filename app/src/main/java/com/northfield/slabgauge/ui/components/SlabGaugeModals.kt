@@ -51,6 +51,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.slabgauge.R
 import com.northfield.slabgauge.billing.EntitlementState
+import com.northfield.slabgauge.billing.ProPlanOffer
 import com.northfield.slabgauge.billing.ProPlanProduct
 import com.northfield.slabgauge.data.local.CardEntryEntity
 import com.northfield.slabgauge.domain.model.GradingCompany
@@ -398,87 +399,11 @@ fun ProPaywallSheet(
             }
 
             entitlement.offers.forEach { offer ->
-                val isSelected = selectedPlan == offer.plan
-                val titleRes = when (offer.plan) {
-                    ProPlanProduct.YEARLY -> R.string.plan_yearly_title
-                    ProPlanProduct.MONTHLY -> R.string.plan_monthly_title
-                    ProPlanProduct.LIFETIME -> R.string.plan_lifetime_title
-                }
-                val cadenceRes = when (offer.plan) {
-                    ProPlanProduct.YEARLY -> R.string.plan_yearly_price
-                    ProPlanProduct.MONTHLY -> R.string.plan_monthly_price
-                    ProPlanProduct.LIFETIME -> R.string.plan_lifetime_price
-                }
-                Card(
+                PaywallOfferCard(
+                    offer = offer,
+                    isSelected = selectedPlan == offer.plan,
                     onClick = { selectedPlan = offer.plan },
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        },
-                    ),
-                    border = BorderStroke(
-                        width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.outline
-                        },
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("plan_card_${offer.plan.name.lowercase()}"),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                            Text(
-                                text = stringResource(titleRes),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = if (isSelected) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                            )
-                            Text(
-                                text = stringResource(cadenceRes),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (isSelected) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                            )
-                            if (offer.plan == ProPlanProduct.YEARLY) {
-                                Text(
-                                    text = stringResource(R.string.plan_yearly_badge),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (isSelected) {
-                                        MaterialTheme.colorScheme.onPrimaryContainer
-                                    } else {
-                                        MaterialTheme.colorScheme.primary
-                                    },
-                                )
-                            }
-                        }
-                        Text(
-                            text = offer.formattedPrice,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (isSelected) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
-                        )
-                    }
-                }
+                )
             }
 
             val selectedPrice = entitlement.offers.firstOrNull { it.plan == selectedPlan }
@@ -502,6 +427,83 @@ fun ProPaywallSheet(
             ) {
                 Text(stringResource(R.string.paywall_restore))
             }
+        }
+    }
+}
+
+@Composable
+private fun PaywallOfferCard(
+    offer: ProPlanOffer,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+) {
+    val titleRes = when (offer.plan) {
+        ProPlanProduct.YEARLY -> R.string.plan_yearly_title
+        ProPlanProduct.MONTHLY -> R.string.plan_monthly_title
+        ProPlanProduct.LIFETIME -> R.string.plan_lifetime_title
+    }
+    val cadenceRes = when (offer.plan) {
+        ProPlanProduct.YEARLY -> R.string.plan_yearly_price
+        ProPlanProduct.MONTHLY -> R.string.plan_monthly_price
+        ProPlanProduct.LIFETIME -> R.string.plan_lifetime_price
+    }
+    val contentColor = if (isSelected) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    Card(
+        onClick = onClick,
+        colors = CardDefaults.cardColors(
+            containerColor = if (isSelected) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainer
+            },
+        ),
+        border = BorderStroke(
+            width = if (isSelected) 2.dp else 1.dp,
+            color = if (isSelected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outline
+            },
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("plan_card_${offer.plan.name.lowercase()}"),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(
+                    text = stringResource(titleRes),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = contentColor,
+                )
+                Text(
+                    text = stringResource(cadenceRes),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (isSelected) contentColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (offer.plan == ProPlanProduct.YEARLY) {
+                    Text(
+                        text = stringResource(R.string.plan_yearly_badge),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (isSelected) contentColor else MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+            Text(
+                text = offer.formattedPrice,
+                style = MaterialTheme.typography.labelLarge,
+                color = contentColor,
+            )
         }
     }
 }
