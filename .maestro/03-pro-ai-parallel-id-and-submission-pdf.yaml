@@ -10,6 +10,9 @@ appId: com.northfield.slabgauge
     id: "switch_debug_pro_preview"
 - tapOn:
     id: "nav_caliper"
+- swipe:
+    start: 50%, 78%
+    end: 50%, 20%
 - scrollUntilVisible:
     element:
       id: "btn_ai_triage"

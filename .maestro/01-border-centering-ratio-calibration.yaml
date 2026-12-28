@@ -14,12 +14,14 @@ appId: com.northfield.slabgauge
     id: "btn_nudge_left"
 - tapOn:
     id: "btn_nudge_right"
-- scrollUntilVisible:
-    element:
-      id: "btn_preset_offcenter"
-    direction: DOWN
+- swipe:
+    start: 50%, 75%
+    end: 50%, 45%
 - tapOn:
     id: "btn_preset_offcenter"
+- swipe:
+    start: 50%, 78%
+    end: 50%, 22%
 - scrollUntilVisible:
     element:
       id: "verdict_psa"

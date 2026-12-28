@@ -2,6 +2,9 @@ appId: com.northfield.slabgauge
 ---
 - launchApp:
     clearState: false
+- swipe:
+    start: 50%, 78%
+    end: 50%, 20%
 - scrollUntilVisible:
     element:
       id: "btn_open_save_sheet"
@@ -22,10 +25,14 @@ appId: com.northfield.slabgauge
     id: "btn_save_confirm"
 - tapOn:
     id: "nav_binder"
-- assertVisible: "Charizard Base Holo"
+- scrollUntilVisible:
+    element: "Charizard Base Holo"
+    direction: DOWN
 - tapOn:
     id: "filter_binder_queued"
-- assertVisible: "Charizard Base Holo"
+- scrollUntilVisible:
+    element: "Charizard Base Holo"
+    direction: DOWN
 - tapOn:
     id: "nav_roi"
 - assertVisible:
@@ -37,7 +44,7 @@ appId: com.northfield.slabgauge
 - tapOn:
     id: "btn_save_roi_log"
 - scrollUntilVisible:
-    element: "% Hit"
+    element: ".*% Hit"
     direction: DOWN
-- assertVisible: "Profit $"
+- assertVisible: ".*Profit.*"
 - takeScreenshot: "02-roi-and-binder"
